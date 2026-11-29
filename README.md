@@ -88,6 +88,22 @@ Most per-subject files have one row per subject, scenario, BN input, filter and 
 | Cross-session check | `results/b5_xsess/stats2/b5_confirm.csv` |
 | Latency | `results/phase5_pi4/`, `results/phase8_nhom3/G5/` |
 
+## Reproducing the statistics
+
+The summary tables can be rebuilt from the per-subject results without EEG data or GPUs. The analysis scripts need only NumPy and SciPy, but the Wilcoxon p-values depend on the SciPy version. The released tables were produced in two environments:
+
+| Environment | Python | Packages | Tables |
+|---|---|---|---|
+| A | 3.10.20 | `reproduce/requirements_a.txt` (NumPy 2.2.5, SciPy 1.15.3) | session-1 Holm families, confirmation on sessions 2 and 3, cross-session check, component table |
+| B | 3.12.7 | `reproduce/requirements_b.txt` (NumPy 1.26.4, SciPy 1.13.1) | comparison with no adaptation, checks X1 to X6, BN variants and online EM, block streams, latency |
+
+```bash
+cd results && for f in archives/*.tar.xz; do tar -xJf "$f"; done && cd ..
+PY_A=/path/to/env_a/bin/python PY_B=/path/to/env_b/bin/python bash reproduce/reproduce_stats.sh
+```
+
+The script moves each released table to `reproduce/ref/`, regenerates it at the same path and compares the two cell by cell. In our check from a fresh clone, all 18 tables matched exactly, and the whole run took a few minutes on two CPU cores. With SciPy 1.15.3 in place of environment B, deltas and confidence intervals are unchanged and some p-values differ. One uncorrected p-value of a descriptive comparison then moves from 0.048 to 0.050, and no Holm-adjusted p-value crosses 0.05.
+
 ## License
 
 Code: MIT (see `LICENSE`). The EEGain patch follows the EEGain license (CC BY 4.0). The datasets keep the licenses of their providers.

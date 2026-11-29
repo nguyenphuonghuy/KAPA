@@ -9,3 +9,5 @@ external/
 *.pt
 *.o[0-9]*
 *.e[0-9]*
+reproduce/ref/
+reproduce/logs/

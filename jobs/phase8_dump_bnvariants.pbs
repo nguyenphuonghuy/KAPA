@@ -1,0 +1,40 @@
+#!/bin/bash
+# Nhom 3 G1+G2 (2026-11-26): bien the BN moi (EMA 0,05/0,2, CumBN B=1) va BN-Adapt
+# tren hoan vi thu tu trial, scripts/phase8_dump_bnvariants.py. Khong huan luyen.
+#   qsub -v SESSION=<1|2|3>,SPECS="SEED:-:eegnet:2025+...",OUT=<thu muc>[,MAX_FOLDS=1][,PROJECT_ROOT_OVERRIDE=..] jobs/phase8_dump_bnvariants.pbs
+# Checkpoint: tu chon trong E4_ROOTS (thu muc dau tien co checkpoints/<tag>). REF_ROOT: phase2_dump (phien 1) hoac
+# phase5_e6/dump (phien 2-3) trong du an. Mot cau hinh loi khong dung cac cau hinh sau; exit != 0 neu co loi.
+#PBS -q sharedgpu
+#PBS -l select=1:ncpus=4:mem=24gb:gpu_slots=1
+#PBS -l walltime=10:00:00
+#PBS -N p8_bnvar
+#PBS -j oe
+set -uo pipefail
+umask 027
+export CUDA_MPS_PIPE_DIRECTORY=/dev/null PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+export NCPUS="${NCPUS:-4}" OMP_NUM_THREADS="${NCPUS:-4}"
+CODE="${KAPA_ROOT:-$PBS_O_WORKDIR}"
+MAIN=${KAPA_ROOT:-$PBS_O_WORKDIR}
+PY=python
+: "${SPECS:?thieu SPECS}" "${OUT:?thieu OUT}" "${SESSION:?thieu SESSION}"
+E4_ROOTS="${E4_ROOTS:-$MAIN/checkpoints/seed}"
+if [ "$SESSION" = 1 ]; then REF="$MAIN/results/phase2_dump"; else REF="$MAIN/results/phase5_e6/dump"; fi
+mkdir -p "$OUT/logs"; cd "$OUT" || exit 1
+exec >"$OUT/logs/p8_bnvar_${PBS_JOBID:-manual}.log" 2>&1
+export MAX_FOLDS="${MAX_FOLDS:-0}" OUT_DIR="$OUT" REF_ROOT="$REF"
+echo "Start: $(date) Host: $(hostname) CODE=$CODE MAX_FOLDS=$MAX_FOLDS SESSION=$SESSION REF=$REF SPECS=$SPECS"
+STATUS=0
+IFS='+' read -ra LIST <<< "$SPECS"
+for spec in "${LIST[@]}"; do
+  IFS=':' read -r ds lt bb sd <<< "$spec"
+  if [ -z "$ds" ] || [ -z "$lt" ] || [ -z "$bb" ] || [ -z "$sd" ]; then echo "FAIL spec sai: $spec"; STATUS=2; continue; fi
+  tag="${ds}_s${SESSION}_${bb}_seed${sd}"; E4=""
+  IFS=':' read -ra RS <<< "$E4_ROOTS"
+  for r in "${RS[@]}"; do [ -d "$r/checkpoints/$tag" ] && { E4="$r"; break; }; done
+  if [ -z "$E4" ]; then echo "FAIL khong thay checkpoint $tag"; STATUS=1; continue; fi
+  echo "########## $tag E4=$E4 $(date)"
+  t0=$(date +%s)
+  DATASET="$ds" LABEL_TYPE="${lt/-/V}" SESSION="$SESSION" BACKBONE="$bb" SEED="$sd" SEED_E4_ROOT="$E4" \
+    "$PY" "$CODE/scripts/phase8_dump_bnvariants.py" && echo "OK $tag $(( $(date +%s) - t0 ))s" || { STATUS=1; echo "FAIL $spec"; }
+done
+echo "Finish: $(date)"; echo "Exit status: $STATUS"; exit "$STATUS"

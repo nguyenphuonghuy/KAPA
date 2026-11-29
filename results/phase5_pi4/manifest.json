@@ -1,0 +1,46 @@
+{
+ "ckpt/deepconvnet.pt": {
+  "sha256": "c5cfcdab4db54750eb123031373c4a58bb33f91f6ebd622ef14eba20fa8e87fc",
+  "src": "checkpoints/seed/checkpoints/SEED_s1_deepconvnet_seed2025/subject_1_best.pt"
+ },
+ "ckpt/eegnet.pt": {
+  "sha256": "380b3a56dfb4f047b305bf3c4ff931ce881c621b2efad9bd7110b3c2f2ee8b75",
+  "src": "checkpoints/seed/checkpoints/SEED_s1_eegnet_seed2025/subject_1_best.pt"
+ },
+ "ckpt/shallowconvnet.pt": {
+  "sha256": "d41572ec5edbcde538b3d4f1ae71c6e3257cea085d4931000fcfc7c1e49cb900",
+  "src": "checkpoints/seed/checkpoints/SEED_s1_shallowconvnet_seed2025/subject_1_best.pt"
+ },
+ "code/phase4_timing.py": {
+  "sha256": "d58041c243aefcff9213f6df3e62041d809a0bf6cda59358b7039f74cec2fd4c",
+  "src": "scripts/analysis/phase4_timing.py"
+ },
+ "code/pi_bench_multi_backbone.py": {
+  "sha256": "241b94b518f76f8ee3bce8b27c229a4f311167a39a7a009bb218ad912cb7a230",
+  "src": "scripts/pi_bench_multi_backbone.py"
+ },
+ "code/pi_bench_seed_e5.py": {
+  "sha256": "0fd46d3501372f01a3f062ff0cf9374be0bed9b1d371da1bc557f7938d1e5d65",
+  "src": "scripts/pi_bench_seed_e5.py"
+ },
+ "code/run_e5_pi4.sh": {
+  "sha256": "c756ecf9396985a8062298c179e38016ae7484f12501aaf1557503220d126dcf",
+  "src": "jobs/run_e5_pi4.sh"
+ },
+ "common/temporal_filters.py": {
+  "sha256": "66ce439786857971652daa29a97de8703802147d3eeaa28138411b8abbdf09e8",
+  "src": "scripts/common/temporal_filters.py"
+ },
+ "dumps/DREAMER_valence_eegnet_seed2025/fold00_test_0.npz": {
+  "sha256": "00c444cc21a895e1cf24a2c8284fb29acbda78ad8427592d62714ac2e53f6e6f",
+  "src": "results/phase2_dump/DREAMER_valence_eegnet_seed2025/fold00_test_0.npz"
+ },
+ "dumps/SEED_IV_s1_eegnet_seed2025/fold00_test_1.npz": {
+  "sha256": "1f8c4d324554c687147c8a8ce293a56b2ca84cb23a056a16568c1f8ad3642f4b",
+  "src": "results/phase2_dump/SEED_IV_s1_eegnet_seed2025/fold00_test_1.npz"
+ },
+ "dumps/SEED_s1_eegnet_seed2025/fold00_test_1.npz": {
+  "sha256": "6b80affcd57c2cabd44a4226d12bb93196772fe5c84faf005ed2638431eaba90",
+  "src": "results/phase2_dump/SEED_s1_eegnet_seed2025/fold00_test_1.npz"
+ }
+}

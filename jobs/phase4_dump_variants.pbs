@@ -1,0 +1,32 @@
+#!/bin/bash
+# E1/E2 (2026-11-19): CumBN that tren cac bien the dong cua nguoi kiem thu (scripts/phase4_dump_variants.py).
+# SESSION (2026-11-20, E6): phien SEED/SEED_IV cho moi spec trong job (mac dinh 1). Vd qsub -v SESSION=2,SPECS=...
+# SPECS: "DATASET:NHAN:BACKBONE:SEED" ngan bang '+' (NHAN: V|A cho DREAMER/AMIGOS, '-' cho SEED/SEED_IV).
+#   qsub -v SPECS="SEED:-:eegnet:2025",OUT=<thu muc>[,MAX_FOLDS=1] jobs/phase4_dump_variants.pbs
+# Mot cau hinh loi khong dung cac cau hinh sau; exit != 0 neu co cau hinh loi.
+#PBS -q sharedgpu
+#PBS -l select=1:ncpus=4:mem=24gb:gpu_slots=1
+#PBS -l walltime=04:00:00
+#PBS -N phase4_dumpvar
+#PBS -j oe
+set -uo pipefail
+umask 027
+export CUDA_MPS_PIPE_DIRECTORY=/dev/null PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+export NCPUS="${NCPUS:-4}" OMP_NUM_THREADS="${NCPUS:-4}"
+CODE="${KAPA_ROOT:-$PBS_O_WORKDIR}"
+PY=python
+: "${SPECS:?thieu SPECS}" "${OUT:?thieu OUT}"
+mkdir -p "$OUT/logs"; cd "$OUT" || exit 1
+exec >"$OUT/logs/phase4_dumpvar_${PBS_JOBID:-manual}.log" 2>&1
+export MAX_FOLDS="${MAX_FOLDS:-0}" OUT_DIR="$OUT"
+echo "Start: $(date) Host: $(hostname) CODE=$CODE MAX_FOLDS=$MAX_FOLDS SESSION=${SESSION:-1} SPECS=$SPECS"
+STATUS=0
+IFS='+' read -ra LIST <<< "$SPECS"
+for spec in "${LIST[@]}"; do
+  IFS=':' read -r ds lt bb sd <<< "$spec"
+  if [ -z "$ds" ] || [ -z "$lt" ] || [ -z "$bb" ] || [ -z "$sd" ]; then echo "FAIL spec sai: $spec"; STATUS=2; continue; fi
+  echo "########## $ds $lt $bb $sd $(date)"
+  DATASET="$ds" LABEL_TYPE="${lt/-/V}" SESSION="${SESSION:-1}" BACKBONE="$bb" SEED="$sd" \
+    "$PY" "$CODE/scripts/phase4_dump_variants.py" || { STATUS=1; echo "FAIL $spec"; }
+done
+echo "Finish: $(date)"; echo "Exit status: $STATUS"; exit "$STATUS"

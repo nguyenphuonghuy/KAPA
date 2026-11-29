@@ -1,0 +1,509 @@
+diff --git a/eegain/data/datasets.py b/eegain/data/datasets.py
+index 69d1c4b..940d25b 100644
+--- a/eegain/data/datasets.py
++++ b/eegain/data/datasets.py
+@@ -529,8 +529,14 @@ class DEAP(EEGDataset):
+                 data = self.transform(data)
+             data_array[i] = data.get_data()
+ 
+-            felt_arousal = int(labels[i][1])
+-            felt_valence = int(labels[i][0])
++            # [FIX 2026-10-03] Bo ep int() truoc khi so nguong: diem cam xuc
++            # DEAP la so thuc (vd 4.75), ep int() cat phan le (int(4.75)=4)
++            # TRUOC khi so voi ground_truth_threshold=4.5, khien moi diem
++            # trong [4.0, 5.0) -- ke ca >=4.5 dang le phai la lop 1 -- bi ep
++            # ve lop 0. Khop dung pattern da dung dung trong __get_trials__
++            # (khong ep kieu) o duoi.
++            felt_arousal = labels[i][1]
++            felt_valence = labels[i][0]
+             label_array[i] = np.array([felt_arousal, felt_valence])
+ 
+         # choose label and split into binary
+@@ -1080,4 +1086,132 @@ class Seed(EEGDataset):
+             key: np.expand_dims(value, axis=-3) for key, value in data_array.items()
+         }
+ 
++
++class GAMEEMO(EEGDataset):
++    """GAMEEMO (Alakus et al., 2020): 28 subjects, 4 game sessions each (G1=Boring,
++    G2=Calm, G3=Horror, G4=Funny), Emotiv EPOC+ 14-channel EEG at 128 Hz. Unlike the
++    official raw distribution, ground-truth Valence/Arousal here come from the SAM
++    (Self-Assessment Manikin) pictorial rating on a 1-5 scale, since the official
++    per-trial digitized rating (SAM Ratings/G{n}.txt, referenced by some downstream
++    repos) is not present in the raw distribution -- only a scanned PDF of the paper
++    form is. Labels were manually transcribed from those PDFs (double-read + a
++    reconciliation pass; 3/112 trials with irreconcilable disagreement were dropped),
++    see `sam_labels.csv` expected under `root`.
++
++    Expected directory layout under `root`:
++        {root}/S{SS}G{g}AllChannels.csv   -- one file per subject/game, 14 named
++                                              columns (AF3,AF4,F3,F4,F7,F8,FC5,FC6,
++                                              O1,O2,P7,P8,T7,T8), 128 Hz.
++        {root}/sam_labels.csv             -- columns subject,game,valence,arousal
++                                              (both 1-5 scale), one row per trial
++                                              actually present in this directory.
++    """
++
++    _CH_NAMES = [
++        "AF3", "AF4", "F3", "F4", "F7", "F8", "FC5", "FC6",
++        "O1", "O2", "P7", "P8", "T7", "T8",
++    ]
++    _SFREQ = 128
++
++    @staticmethod
++    def _create_user_recording_mapping(labels_df: pd.DataFrame) -> Dict[str, List[str]]:
++        """Maps subject_id -> list of game_ids ("G1".."G4") actually present in
++        sam_labels.csv (some subjects have only 3/4 due to dropped ambiguous trials)."""
++        user_session_info: Dict[str, List[str]] = defaultdict(list)
++        for _, row in labels_df.iterrows():
++            user_session_info[row["subject"]].append(row["game"])
++        logger.debug(f"Subject id -> sessions: {dict(user_session_info)}")
++        return user_session_info
++
++    def __init__(self, root: str, label_type: str, ground_truth_threshold, transform: Construct = None, **kwargs):
++        """Constructor for GAMEEMO class
++        Args:
++            root(str): path to the GAMEEMO directory (see class docstring for layout)
++            label_type(str): 'V' for Valence, 'A' for Arousal
++            ground_truth_threshold: SAM rating is 1-5 (not 1-9 like DEAP/DREAMER/
++                AMIGOS); 3 (scale midpoint) is the natural default, but is left to
++                the caller to make this explicit rather than silently assumed here.
++            transform(Construct): transformations to apply on dataset
++        """
++        self.root = Path(root)
++        self.ground_truth_threshold = ground_truth_threshold
++        self.transform = transform
++        self.label_type = label_type
++        self.labels_df = pd.read_csv(self.root / "sam_labels.csv", dtype={"subject": str, "game": str})
++        self.mapping_list = GAMEEMO._create_user_recording_mapping(self.labels_df)
++        self.info = mne.create_info(self._CH_NAMES, self._SFREQ, ch_types="eeg", verbose=None)
++
++        logger.info(f"Using Dataset: {self.__class__.__name__}")
++        logger.info(f"Using label: {self.label_type}")
++        logger.info(f"Using threshold: {self.ground_truth_threshold}")
++
++    def __get_subject_ids__(self) -> List[str]:
++        """Method returns list of subject ids"""
++        return sorted(self.mapping_list.keys(), key=lambda s: int(s[1:]))
++
++    def _read_trial(self, subject_id: str, game_id: str) -> np.ndarray:
++        csv_path = self.root / f"{subject_id}{game_id}AllChannels.csv"
++        df = pd.read_csv(csv_path)
++        data = df[self._CH_NAMES].to_numpy(dtype=np.float64).T  # (14, n_samples)
++        return data
++
++    def _label_for(self, subject_id: str, game_id: str) -> int:
++        row = self.labels_df[
++            (self.labels_df["subject"] == subject_id) & (self.labels_df["game"] == game_id)
++        ].iloc[0]
++        raw_label = float(row["valence"] if self.label_type == "V" else row["arousal"])
++        return 0 if raw_label <= self.ground_truth_threshold else 1
++
++    def __get_subject__(
++        self, subject_index: str
++    ) -> Tuple[Dict[str, np.ndarray], Dict[str, int]]:
++        """This method returns data and associated labels for specific subject
++
++        Args:
++            subject_index(str): subject id, e.g. "S01"
++
++        Returns:
++            data_array(Dict[str, np.ndarray]): trial (game) -> EEG data
++            label_array(Dict[str, int]): trial (game) -> binary label
++        """
++        data_array, label_array = {}, {}
++
++        for game_id in self.mapping_list[subject_index]:
++            eeg_data = self._read_trial(subject_index, game_id)
++            raw_data = mne.io.RawArray(eeg_data, self.info, verbose=False)
++
++            if self.transform:
++                raw_data = self.transform(raw_data)
++
++            data_array[game_id] = raw_data.get_data()
++            label_array[game_id] = self._label_for(subject_index, game_id)
++
++        data_array = {
++            key: np.expand_dims(value, axis=-3) for key, value in data_array.items()
++        }
++
++        logger.debug(
++            f"subj index: {subject_index} data {data_array.keys()}, label {label_array.keys()}"
++        )
++        return data_array, label_array
++
++    def __get_trials__(self, game_ids: List[str], subject_id: str):
++        data_array, label_array = {}, {}
++
++        for game_id in game_ids:
++            eeg_data = self._read_trial(subject_id, game_id)
++            raw_data = mne.io.RawArray(eeg_data, self.info, verbose=False)
++
++            if self.transform:
++                raw_data = self.transform(raw_data)
++
++            data_array[game_id] = raw_data.get_data()
++            label_array[game_id] = self._label_for(subject_id, game_id)
++
++        data_array = {
++            key: np.expand_dims(value, axis=-3) for key, value in data_array.items()
++        }
++
++        return data_array, label_array
++
+         return data_array, label_array
+\ No newline at end of file
+diff --git a/eegain/data/loader.py b/eegain/data/loader.py
+index 2d4364e..56d2e1e 100644
+--- a/eegain/data/loader.py
++++ b/eegain/data/loader.py
+@@ -154,43 +154,108 @@ class EEGDataloader:
+             test_data[:, :, channel, :] = (test_data[:, :, channel, :] - mean) / std
+         return train_data, test_data
+ 
++    @staticmethod
++    def normalize_multi(
++        train_data: torch.Tensor, val_data: torch.Tensor, test_data: torch.Tensor
++    ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
++        """
++        Nhu normalize(), nhung cho BA tap (train/val/test) thay vi hai. Thong ke
++        chuan hoa (mean/std moi kenh) duoc tinh tu POOL train+val gop lai (= toan
++        bo mien nguon cua fold LOSO hien tai, dung vai tro tuong duong "train_data"
++        trong normalize() truoc khi subject-disjoint split tach rieng train/val),
++        roi ap dung cho ca ba tap. Can thiet vi subject-disjoint split (Muc
++        III-B) tao ra train_data va val_data la hai tensor tach biet TU DAU,
++        khac ban cu (windows gop chung roi moi shuffle-cat).
++
++        Args:
++            train_data, val_data, test_data (torch.Tensor): du lieu da tach subject
++
++        Returns:
++            train_data, val_data, test_data da chuan hoa (cung thong ke mean/std)
++        """
++        tensors = [train_data, val_data, test_data]
++        for i, t in enumerate(tensors):
++            if len(t.shape) != 4:
++                tensors[i] = t.unsqueeze(1)
++        train_data, val_data, test_data = tensors
++        for channel in range(train_data.shape[2]):
++            for t in (train_data, val_data, test_data):
++                nan_mask = torch.isnan(t[:, :, channel, :])
++                t[:, :, channel, :][nan_mask] = 0
++
++            stats_pool = torch.cat(
++                [train_data[:, :, channel, :], val_data[:, :, channel, :]], dim=0
++            )
++            std, mean = torch.std_mean(stats_pool)
++            for t in (train_data, val_data, test_data):
++                t[:, :, channel, :] = (t[:, :, channel, :] - mean) / std
++        return train_data, val_data, test_data
++
+     def loso(self, subject_out_num: int = 1, **kwargs) -> Dict[str, Any]:
+         logger.info(f"Splitting type: leave-one-subject-out")
+         subject_ids = self.dataset.__get_subject_ids__()
+         test_ids_combination = list(combinations(subject_ids, subject_out_num))
+ 
+         for test_subject_ids in test_ids_combination:
+-            train_subject_ids = set(subject_ids) - set(test_subject_ids)
+-            
+-            # Get training and test data
+-            train_data = [self.dataset.__get_subject__(i) for i in train_subject_ids]
+-            train_data, train_label, train_videos = EEGDataloader._concat_data(train_data)
++            train_subject_ids = sorted(set(subject_ids) - set(test_subject_ids))
++
++            # Subject-disjoint train/val split: tach DANH SACH SUBJECT truoc khi
++            # gop cua so, khong con shuffle o muc cua so nhu ban cu (split_train_val)
++            # -- ban cu gop cua so cua TAT CA subject nguon roi shuffle+cat 80:20
++            # theo cua so, gay subject/trial overlap giua train va validation (validation
++            # dung de chon checkpoint vi vay khong phai proxy sach cho cross-subject
++            # generalization). Xem paper Muc III-B.
++            train_ratio = kwargs.get('train_val_split', 0.8)
++            inner_train_ids, inner_val_ids = self.split_subjects(
++                train_subject_ids, train_ratio=train_ratio)
++
++            inner_train_raw = [self.dataset.__get_subject__(i) for i in inner_train_ids]
++            train_data, train_label, train_videos = EEGDataloader._concat_data(inner_train_raw)
++
++            inner_val_raw = [self.dataset.__get_subject__(i) for i in inner_val_ids]
++            val_data, val_label, val_videos = EEGDataloader._concat_data(inner_val_raw)
+ 
+             test_data = [self.dataset.__get_subject__(i) for i in test_subject_ids]
+             test_data, test_label, test_videos = EEGDataloader._concat_data(test_data)
+ 
+-            train_data, test_data = EEGDataloader.normalize(train_data, test_data)
+-            
+-            # Split training data into train and validation sets (80-20)
+-            train_ratio = kwargs.get('train_val_split', 0.8)
+-            train_data, train_label, val_data, val_label, train_videos, val_videos = self.split_train_val(
+-                train_data, train_label, train_ratio=train_ratio, videos=train_videos)
+-            
++            # Chuan hoa: thong ke chi tinh tu POOL train+val (= toan bo mien nguon,
++            # dung nhu mo ta trong paper Muc III-C ve z-score), ap dung cho ca ba tap.
++            train_data, val_data, test_data = EEGDataloader.normalize_multi(
++                train_data, val_data, test_data)
++
+             train_dataloader = self._get_dataloader(train_data, train_label)
+-            val_dataloader = self._get_dataloader(val_data, val_label, shuffle=False)  
++            val_dataloader = self._get_dataloader(val_data, val_label, shuffle=False)
+             test_dataloader = self._get_dataloader(test_data, test_label, shuffle=False)
+-            
++
+             yield {
+                 "train": train_dataloader,
+                 "val": val_dataloader,
+                 "test": test_dataloader,
+                 "test_subject_indexes": test_subject_ids,
+-                "train_subject_indexes": train_subject_ids,
++                "train_subject_indexes": inner_train_ids,
++                "val_subject_indexes": inner_val_ids,
+                 "train_videos": train_videos,
+                 "val_videos": val_videos,
+                 "test_videos": test_videos,
+             }
+ 
++    def split_subjects(self, subject_ids, train_ratio: float = 0.8, shuffle: bool = True):
++        """Chia SUBJECT (khong phai cua so/window) mien nguon thanh hai nhom
++        train/validation KHONG GIAO NHAU. Dung RNG toan cuc cua numpy (giong
++        cac cho khac trong file nay) -- deterministic/tai lap duoc khi script
++        goi da np.random.seed(seed) truoc do.
++
++        Tra ve: (train_subject_ids, val_subject_ids) -- danh sach subject id,
++        hop cua hai danh sach nay dung bang subject_ids dau vao, giao rong.
++        """
++        ids = list(subject_ids)
++        if shuffle:
++            ids = list(np.random.permutation(ids))
++        n_val = max(1, int(round(len(ids) * (1 - train_ratio))))
++        val_ids = sorted(ids[:n_val])
++        train_ids = sorted(ids[n_val:])
++        return train_ids, val_ids
++
+     def loso_fixed(self, train_subject_ids, test_subject_ids, **kwargs) -> Dict[str, Any]:
+         logger.info(f"Splitting type: leave-n-subject-out-fixed")
+ 
+diff --git a/eegain/models/deepconvnet.py b/eegain/models/deepconvnet.py
+index 2a14caf..0e2b2d5 100644
+--- a/eegain/models/deepconvnet.py
++++ b/eegain/models/deepconvnet.py
+@@ -44,14 +44,6 @@ class DeepConvNet(nn.Module):
+             nn.MaxPool2d((1, 3), stride=(1, 3)),
+         )
+ 
+-    @staticmethod
+-    def last_block(in_f, out_f, kernel_size, *args, **kwargs):
+-        return nn.Sequential(
+-            Conv2dWithConstraint(
+-                in_f, out_f, kernel_size, max_norm=0.5, *args, **kwargs
+-            )
+-        )
+-
+     @staticmethod
+     def calculate_out_size(model, n_chan, n_time):
+         """
+@@ -89,28 +81,37 @@ class DeepConvNet(nn.Module):
+             ]
+         )
+ 
+-        self.allButLastLayers = nn.Sequential(first_layer, middle_layers)
+-        
+-        # [NEW] Set up to create lastLayer dynamically in first forward pass
+-        self.n_filt_later_layer = n_filt_later_layer
+-        self.num_classes = num_classes
+-        self.lastLayer = None
++        # self.blocks: dat ten giong EEGNet (eegnet.py) de T3A/LAME
++        # (scripts/common/tta_methods.py, dung chung cho moi backbone) truy cap
++        # duoc feature extractor mot cach kien truc-vo-quan (architecture-agnostic)
++        # qua `model.blocks(x)`, khong can biet ten rieng cua tung lop.
++        self.blocks = nn.Sequential(first_layer, middle_layers)
+ 
+-    def forward(self, x):
+-        x = self.allButLastLayers(x)
+-        
+-        # [NEW] Create last layer dynamically based on actual feature size
+-        if self.lastLayer is None:
+-            feature_size = x.size()
+-            print(f"[NEW] Feature size before last layer: {feature_size}")
+-            # Ensure kernel size doesn't exceed feature map size
+-            kernel_size = (1, feature_size[3])
+-            self.lastLayer = DeepConvNet.last_block(
+-                self.n_filt_later_layer[-1], self.num_classes, kernel_size
+-            ).to(x.device)
+-            
+-        x = self.lastLayer(x)
+-        x = torch.squeeze(x, 3)
+-        x = torch.squeeze(x, 2)
++        self.n_classes = num_classes
+ 
++        # [FIX 2026-10-03] classifierBlock truoc day duoc tao LAZY (None) o lan
++        # forward dau tien -- SAU KHI script huan luyen da tao optimizer. Vi
++        # optimizer chup anh danh sach tham so NGAY LUC KHOI TAO, no khong bao
++        # gio bao gom trong so classifier tao sau do (da xac minh thuc nghiem:
++        # chenh lech trong so truoc/sau 20 buoc train = 0.0 chinh xac). Sua
++        # bang cach tinh input_size NGAY qua mot forward "kho" (dummy, toan 0,
++        # chi de lay shape, chay o eval() de khong lam hong BN running stats).
++        with torch.no_grad():
++            was_training = self.training
++            self.eval()
++            dummy = torch.zeros(1, 1, channels, n_time)
++            feat = self.blocks(dummy)
++            self.train(was_training)
++        input_size = feat.view(1, -1).size(1)
++        # [FIX 2026-10-03] Bo Softmax khoi classifierBlock (xem ghi chu chi
++        # tiet trong eegnet.py): CrossEntropyLoss/entropy_loss tu ap dung
++        # softmax ben trong, gia dinh dau vao la logits tho -- giu Softmax o
++        # day gay double softmax. model(x) gio tra logits tho; LAME/SHOT/ETA/
++        # SAR/CoTTA trong tta_methods.py phai tu goi F.softmax(...).
++        self.classifierBlock = nn.Sequential(nn.Linear(input_size, self.n_classes, bias=False))
++
++    def forward(self, x):
++        x = self.blocks(x)
++        x = x.view(x.size(0), -1)
++        x = self.classifierBlock(x)
+         return x
+\ No newline at end of file
+diff --git a/eegain/models/eegnet.py b/eegain/models/eegnet.py
+index 382204f..bdc4d95 100644
+--- a/eegain/models/eegnet.py
++++ b/eegain/models/eegnet.py
+@@ -123,21 +123,36 @@ class EEGNet(nn.Module):
+         self.dropoutRate = dropout_rate
+ 
+         self.blocks = self.initial_block(dropout_rate)
+-        
+-        # [NEW] Set classifier to None and create it dynamically in the first forward pass
+-        self.classifierBlock = None
+-    
++
++        # [FIX 2026-10-03] Truoc day classifierBlock duoc tao LAZY (None) o lan
++        # forward dau tien -- SAU KHI script huan luyen da tao optimizer bang
++        # Adam(model.parameters(), ...). Vi optimizer chup anh danh sach tham
++        # so NGAY LUC KHOI TAO, no khong bao gio bao gom trong so classifier
++        # duoc tao sau do: lop phan loai cuoi GIU NGUYEN gia tri khoi tao ngau
++        # nhien SUOT qua trinh huan luyen (da xac minh thuc nghiem: chenh lech
++        # trong so truoc/sau 20 buoc train = 0.0 chinh xac tren ca ba backbone).
++        # Sua bang cach tinh input_size NGAY trong __init__ qua mot forward
++        # "kho" (dummy, toan 0, chi de lay shape) de tao classifierBlock() tai
++        # day -- truoc khi noi goi model_fn() tao optimizer.
++        with torch.no_grad():
++            was_training = self.training
++            self.eval()  # tranh dummy forward lam hong BN running stats
++            dummy = torch.zeros(1, 1, channels, samples)
++            feat = self.blocks(dummy)
++            self.train(was_training)
++        input_size = feat.view(1, -1).size(1)
++        # [FIX 2026-10-03] Bo Softmax khoi classifierBlock: nn.CrossEntropyLoss
++        # (huan luyen) va entropy_loss() (TENT, tta_methods.py) deu tu ap dung
++        # log_softmax/softmax ben trong, gia dinh dau vao la LOGITS THO.
++        # classifierBlock truoc day tra xac suat da qua Softmax, khien ca hai
++        # noi tren ap dung THEM mot lan softmax nua len dau ra da chuan hoa
++        # (double softmax, da xac minh thuc nghiem). model(x) gio tra LOGITS
++        # THO; moi noi can xac suat (LAME/SHOT/ETA/SAR/CoTTA trong
++        # tta_methods.py) phai tu goi F.softmax(...) ro rang.
++        self.classifierBlock = nn.Sequential(nn.Linear(input_size, self.n_classes, bias=False))
++
+     def forward(self, x):
+         x = self.blocks(x)
+         x = x.view(x.size()[0], -1)  # Flatten
+-        
+-        # [NEW] Create the classifier on the first forward pass with correct size
+-        # and move to the same device as the input tensor
+-        if self.classifierBlock is None:
+-            input_size = x.size(1)
+-            device = x.device
+-            print(f"[NEW] Creating classifier with input_size={input_size} on device {device}")
+-            self.classifierBlock = EEGNet.classifier_block(input_size, self.n_classes).to(device)
+-            
+         x = self.classifierBlock(x)
+         return x
+\ No newline at end of file
+diff --git a/eegain/models/shallowconvnet.py b/eegain/models/shallowconvnet.py
+index af72e8a..6129164 100644
+--- a/eegain/models/shallowconvnet.py
++++ b/eegain/models/shallowconvnet.py
+@@ -16,6 +16,20 @@ class Conv2dWithConstraint(nn.Conv2d):
+         return super(Conv2dWithConstraint, self).forward(x)
+ 
+ 
++class _Square(nn.Module):
++    """x**2 duoi dang nn.Module de ghep vao nn.Sequential (self.blocks)."""
++
++    def forward(self, x):
++        return x.pow(2)
++
++
++class _Log(nn.Module):
++    """log(x) duoi dang nn.Module de ghep vao nn.Sequential (self.blocks)."""
++
++    def forward(self, x):
++        return torch.log(x)
++
++
+ @register_model
+ class ShallowConvNet(nn.Module):
+     @staticmethod
+@@ -53,28 +67,44 @@ class ShallowConvNet(nn.Module):
+         print(f"[NEW] Using kernel size {kernel_size} (scaling_factor={scaling_factor})")
+         print(f"[NEW] Using pool size {pool_size_scaled} with stride {pool_stride_scaled}")
+         
+-        self.firstLayer = ShallowConvNet.first_block(
++        first_layer = ShallowConvNet.first_block(
+             n_filt_first_layer, kernel_size, channels
+         )
+-        self.avgpool = nn.AvgPool2d((1, pool_size_scaled), stride=(1, pool_stride_scaled))
+-        self.dp = nn.Dropout(p=dropout_rate)
+-        self.num_classes = num_classes
+-        
+-        # [NEW] Set last layer to None, will create dynamically in forward pass
+-        self.lastLayer = None
++        avgpool = nn.AvgPool2d((1, pool_size_scaled), stride=(1, pool_stride_scaled))
++        dp = nn.Dropout(p=dropout_rate)
++
++        # self.blocks: dat ten giong EEGNet (eegnet.py) de T3A/LAME
++        # (scripts/common/tta_methods.py, dung chung cho moi backbone) truy cap
++        # duoc feature extractor mot cach kien truc-vo-quan qua `model.blocks(x)`.
++        self.blocks = nn.Sequential(first_layer, _Square(), avgpool, _Log(), dp)
++
++        self.n_classes = num_classes
++
++        # [FIX 2026-10-03] classifierBlock truoc day duoc tao LAZY (None) o lan
++        # forward dau tien -- SAU KHI script huan luyen da tao optimizer. Vi
++        # optimizer chup anh danh sach tham so NGAY LUC KHOI TAO, no khong bao
++        # gio bao gom trong so classifier tao sau do (da xac minh thuc nghiem:
++        # chenh lech trong so truoc/sau 20 buoc train = 0.0 chinh xac). Sua
++        # bang cach tinh input_size NGAY qua mot forward "kho" (dummy, chay o
++        # eval() de khong lam hong BN running stats). Dung torch.randn (khong
++        # phai zeros) vi self.blocks ket thuc bang _Log(): log(0) = -inf khi
++        # dau vao toan 0 (do _Square() truoc do luon cho gia tri khong am).
++        with torch.no_grad():
++            was_training = self.training
++            self.eval()
++            dummy = torch.randn(1, 1, channels, n_time)
++            feat = self.blocks(dummy)
++            self.train(was_training)
++        input_size = feat.view(1, -1).size(1)
++        # [FIX 2026-10-03] Bo Softmax khoi classifierBlock (xem ghi chu chi
++        # tiet trong eegnet.py): CrossEntropyLoss/entropy_loss tu ap dung
++        # softmax ben trong, gia dinh dau vao la logits tho -- giu Softmax o
++        # day gay double softmax. model(x) gio tra logits tho; LAME/SHOT/ETA/
++        # SAR/CoTTA trong tta_methods.py phai tu goi F.softmax(...).
++        self.classifierBlock = nn.Sequential(nn.Linear(input_size, self.n_classes, bias=False))
+ 
+     def forward(self, x):
+-        x = self.firstLayer(x)
+-        x = torch.log(self.avgpool(x.pow(2)))
+-        x = self.dp(x)
+-        x = x.view(x.size()[0], -1)
+-        
+-        # [NEW] Create last layer dynamically based on actual feature size
+-        if self.lastLayer is None:
+-            in_features = x.size(1)
+-            device = x.device
+-            print(f"[NEW] Creating last layer with in_features={in_features}, device={device}")
+-            self.lastLayer = nn.Linear(in_features, self.num_classes).to(device)
+-            
+-        x = self.lastLayer(x)
++        x = self.blocks(x)
++        x = x.view(x.size(0), -1)
++        x = self.classifierBlock(x)
+         return x
+\ No newline at end of file

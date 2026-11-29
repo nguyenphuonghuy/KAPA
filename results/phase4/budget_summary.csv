@@ -1,0 +1,17 @@
+dataset,backbone,scenario,delta_full,p_full,n_subsets,delta_sub_median,delta_sub_min,delta_sub_max,n_sub_p05_pos,n_sub_p05_neg
+AMIGOS_valence,eegnet,order,-0.0014,0.8957,100,-0.001,-0.0033,0.0011,0,0
+AMIGOS_valence,eegnet,xshuf,-0.0016,0.5665,100,-0.0015,-0.005,0.0013,0,0
+DREAMER_valence,eegnet,order,-0.0025,0.2768,100,-0.0014,-0.0035,0.0003,0,0
+DREAMER_valence,eegnet,xshuf,-0.0036,0.4274,100,-0.0042,-0.0063,-0.0025,0,3
+SEED_IV_s1,deepconvnet,order,-0.0005,0.8469,100,-0.0013,-0.0035,0.0018,0,0
+SEED_IV_s1,deepconvnet,xshuf,0.0037,0.0554,100,0.004,-0.0004,0.0076,44,0
+SEED_IV_s1,eegnet,order,-0.0191,0.0004,100,-0.0175,-0.0222,-0.004,0,93
+SEED_IV_s1,eegnet,xshuf,0.005,0.0054,100,0.0035,-0.0016,0.0064,45,0
+SEED_IV_s1,shallowconvnet,order,0.0071,0.0181,100,0.0071,0.0045,0.0104,89,0
+SEED_IV_s1,shallowconvnet,xshuf,0.0196,0.0003,100,0.0201,0.0155,0.0264,100,0
+SEED_s1,deepconvnet,order,0.002,0.3894,100,0.0019,0.0004,0.0048,2,0
+SEED_s1,deepconvnet,xshuf,0.0002,0.804,100,-0.0003,-0.002,0.0011,0,14
+SEED_s1,eegnet,order,0.0045,0.0637,100,0.0048,0.0019,0.01,45,0
+SEED_s1,eegnet,xshuf,0.0009,0.4212,100,0.0014,-0.0023,0.0049,2,5
+SEED_s1,shallowconvnet,order,-0.0026,0.4543,100,-0.0021,-0.0032,0.0013,0,0
+SEED_s1,shallowconvnet,xshuf,0.0036,0.1876,100,0.0096,-0.0029,0.0199,66,0

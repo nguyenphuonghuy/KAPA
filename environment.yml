@@ -1,0 +1,16 @@
+name: tta_emotion
+channels:
+  - pytorch
+  - nvidia
+  - defaults
+dependencies:
+  - python=3.10
+  - pytorch
+  - torchvision
+  - torchaudio
+  - pytorch-cuda=11.8
+  - numpy
+  - scikit-learn
+  - pip
+  - pip:
+      - -e ${KAPA_ROOT:-$PBS_O_WORKDIR}/external/eegain

@@ -1,0 +1,17 @@
+#!/bin/bash
+# B5: thong ke X1-X4 (scripts/analysis/b5_stats.py). Chi doc CSV (numpy/scipy), khong GPU.
+#PBS -q sharedgpu
+#PBS -l select=1:ncpus=2:mem=4gb
+#PBS -l walltime=00:30:00
+#PBS -N b5_stats
+#PBS -j oe
+set -uo pipefail
+P=${KAPA_ROOT:-$PBS_O_WORKDIR}; R=$P/results/b5_xsess
+O="${OUT_DIR:-$R}"; mkdir -p "$O"
+cd "${PROJECT_ROOT_OVERRIDE:-$P}" || exit 1
+export PYTHONUNBUFFERED=1 OMP_NUM_THREADS="${NCPUS:-2}" MKL_NUM_THREADS="${NCPUS:-2}" OPENBLAS_NUM_THREADS="${NCPUS:-2}"
+export FILT_DIRS=$R/filters:$R/filters_lds:$R/filters_llr:$R/filters_kapad MM_DIRS=${MM_DIRS:-$R/mismatch_e6list} \
+  E6_DIRS=$P/results/phase5_e6/s2/filters_kapad:$P/results/phase5_e6/s3/filters_kapad OUT_CSV=$O/b5_confirm.csv
+exec > "$O/b5_stats_${PBS_JOBID:-manual}.log" 2>&1
+python scripts/analysis/b5_stats.py
+echo "Exit status: $?"

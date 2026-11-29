@@ -1,0 +1,33 @@
+#!/bin/bash
+# Pha 2: chay scripts/analysis/phase1_filters.py (numpy, CPU) song song tren moi dump trong DUMP_ROOT.
+#   qsub -v DUMP_ROOT=<thu muc dump>,OUT_ROOT=<thu muc ket qua>[,FILTERS=none+lds+lds_rts][,INPUTS=no_tta+bn_cum] jobs/phase2_filters.pbs
+#   (FILTERS/INPUTS ngan cach bang + vi qsub -v tach bang dau phay)
+#PBS -q sharedgpu
+#PBS -l select=1:ncpus=8:mem=16gb:gpu_slots=1
+#PBS -l walltime=08:00:00
+#PBS -N phase2_filters
+#PBS -j oe
+set -uo pipefail
+umask 027
+export CUDA_MPS_PIPE_DIRECTORY=/dev/null PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+CODE="${KAPA_ROOT:-$PBS_O_WORKDIR}"
+PY=python
+: "${DUMP_ROOT:?}" "${OUT_ROOT:?}"
+mkdir -p "$OUT_ROOT"
+if ls "$OUT_ROOT"/*_filters.log >/dev/null 2>&1; then echo "OUT_ROOT da co log cu, dung" >&2; exit 3; fi
+cd "$CODE" || exit 1
+exec >"$OUT_ROOT/phase2_filters_${PBS_JOBID:-manual}.log" 2>&1
+NP="${NCPUS:-8}"
+echo "Start: $(date) Host: $(hostname) NP=$NP"
+FILTERS="${FILTERS:-none,sticky,oatta,kadapt}"; FILTERS="${FILTERS//+/,}"; INPUTS="${INPUTS:-}"; INPUTS="${INPUTS//+/,}"
+echo "FILTERS=$FILTERS INPUTS=${INPUTS:-<tat ca>}"
+export PY OUT_ROOT FILTERS INPUTS
+# lon truoc (AMIGOS, DREAMER) de can tai
+ls -d "$DUMP_ROOT"/*_seed20* | sort -r | xargs -P "$NP" -I{} bash -c '
+  n=$(basename "{}"); t0=$(date +%s)
+  DUMP_DIR="{}" OUT_CSV="$OUT_ROOT/${n}_filters.csv" \
+    nice "$PY" scripts/analysis/phase1_filters.py > "$OUT_ROOT/${n}_filters.log" 2>&1 \
+    && echo "OK $n $(( $(date +%s) - t0 ))s" || echo "FAIL $n"'
+N_OK=$(grep -l SUCCESS "$OUT_ROOT"/*_filters.log | wc -l); N_ALL=$(ls -d "$DUMP_ROOT"/*_seed20* | wc -l)
+echo "Finish: $(date) $N_OK/$N_ALL"
+[ "$N_OK" -eq "$N_ALL" ]; S=$?; echo "Exit status: $S"; exit $S

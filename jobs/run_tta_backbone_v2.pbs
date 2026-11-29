@@ -1,0 +1,74 @@
+#!/bin/bash
+# Huan luyen LAI DeepConvNet/ShallowConvNet bang code DA SUA (lazy-init, double softmax,
+# TENT dong bang, LAME logits -- sua 2026-10-03). Checkpoint/ket qua cu (2026-09-22..29) duoc
+# huan luyen khi con loi, GIU NGUYEN, khong ghi de. Moi output vao namespace rieng backbones_v2:
+#   checkpoints/backbones_v2/{DATASET}_{task}_{model}_seed{SEED}/
+#   results/backbones_v2/{DATASET}_{task}_{model}_per_subject_seed{SEED}.csv          (No-TTA/BN-Adapt/TENT)
+#   results/backbones_v2/{DATASET}_{task}_{model}_per_subject_t3a_lame_seed{SEED}.csv (T3A/LAME, cung job)
+# OUT_BASE (mac dinh = thu muc du an): log, results, checkpoints ghi duoi OUT_BASE voi cung ten.
+# Tham so (qsub -v): BB_DATASET=deap|dreamer|amigos BB_LABEL_TYPE=V|A BB_MODEL=deepconvnet|shallowconvnet
+#                    BB_SEED=2025..2029  [BB_TEST=1 -> --test: 2 fold, 3 epoch, ten file _test]
+# Thoi gian cu (seed 2025, H100): 85-214 phut/job. Walltime 8h (~2x truong hop cham nhat).
+#PBS -q sharedgpu
+#PBS -l select=1:ncpus=4:mem=16gb:gpu_slots=1
+#PBS -l walltime=08:00:00
+#PBS -N tta_bb_v2
+#PBS -j oe
+
+set -uo pipefail
+export CUDA_MPS_PIPE_DIRECTORY=/dev/null
+PROJECT_ROOT="${KAPA_ROOT:-$PBS_O_WORKDIR}"
+PY="python"
+JOB_TAG="${PBS_JOBID:-manual_$(date +%Y%m%d_%H%M%S)}"
+OUT_BASE="${OUT_BASE:-$PROJECT_ROOT}"
+umask 027
+mkdir -p "$OUT_BASE/logs" "$OUT_BASE/results/backbones_v2" "$OUT_BASE/checkpoints/backbones_v2" || exit 1
+# cwd ghi duoc (EEGain ghi log.log vao cwd); duong dan script/du lieu deu tuyet doi theo PROJECT_ROOT.
+cd "$OUT_BASE" || exit 1
+
+DATASET="${BB_DATASET:?can truyen BB_DATASET=deap|dreamer|amigos}"
+LABEL_TYPE="${BB_LABEL_TYPE:?can truyen BB_LABEL_TYPE=V|A}"
+MODEL="${BB_MODEL:?can truyen BB_MODEL=deepconvnet|shallowconvnet}"
+SEED="${BB_SEED:?can truyen BB_SEED (vd 2025)}"
+TEST="${BB_TEST:-0}"
+TASK_NAME="valence"; [ "$LABEL_TYPE" = "A" ] && TASK_NAME="arousal"
+DU=$(echo "$DATASET" | tr '[:lower:]' '[:upper:]')
+SUF=""; TESTFLAG=""
+if [ "$TEST" = "1" ]; then SUF="_test"; TESTFLAG="--test"; fi
+OUT_DIR="$OUT_BASE/results/backbones_v2"
+CKPT_DIR="$OUT_BASE/checkpoints/backbones_v2/${DU}_${TASK_NAME}_${MODEL}_seed${SEED}${SUF}"
+RESULT_NAME="${DU}_${TASK_NAME}_${MODEL}_per_subject_seed${SEED}${SUF}.csv"
+T3A_NAME="${DU}_${TASK_NAME}_${MODEL}_per_subject_t3a_lame_seed${SEED}.csv"
+
+LOG_FILE="$OUT_BASE/logs/tta_bb_v2_${DATASET}_${MODEL}_${TASK_NAME}_seed${SEED}${SUF}_${JOB_TAG}.log"
+exec >"$LOG_FILE" 2>&1
+export PYTHONUNBUFFERED=1
+echo "===== tta_bb_v2: ${DATASET} ${MODEL} ${LABEL_TYPE} seed=${SEED} test=${TEST} ====="
+echo "Start: $(date)"; echo "Host: $(hostname)"; echo "User: $USER OUT_BASE=$OUT_BASE"; nvidia-smi -L
+
+# Tu choi chay neu checkpoint dir da co file (tranh ghi de checkpoint cua lan chay truoc).
+if [ -d "$CKPT_DIR" ] && [ -n "$(ls -A "$CKPT_DIR" 2>/dev/null)" ]; then
+  echo "[ERROR] $CKPT_DIR da co checkpoint, tu choi ghi de"; exit 1
+fi
+
+COMMON=(--label_type "$LABEL_TYPE" --model "$MODEL" --seed "$SEED" --result_name "$RESULT_NAME"
+        --log_dir "$OUT_DIR" --ckpt_dir "$CKPT_DIR" --device cuda $TESTFLAG)
+case "$DATASET" in
+  deap)    "$PY" "$PROJECT_ROOT/scripts/run_tta_deap.py" "${COMMON[@]}" ;;
+  dreamer) "$PY" "$PROJECT_ROOT/scripts/run_tta_dreamer.py" "${COMMON[@]}" ;;
+  amigos)  "$PY" "$PROJECT_ROOT/scripts/run_tta_amigos.py" "${COMMON[@]}" --amigos_root "${AMIGOS_ROOT:-$KAPA_DATA/AMIGOS}" ;;
+  *) echo "BB_DATASET khong hop le: ${DATASET}"; exit 1 ;;
+esac
+STATUS=$?
+echo "Train+No-TTA/BN-Adapt/TENT xong: $(date) status=$STATUS"
+
+# T3A/LAME tren checkpoint vua huan luyen (bo qua o che do test de khong ghi file chinh).
+if [ "$STATUS" -eq 0 ] && [ "$TEST" != "1" ]; then
+  "$PY" "$PROJECT_ROOT/scripts/eval_t3a_lame.py" --dataset "$DU" --label_type "$LABEL_TYPE" --seed "$SEED" \
+      --model "$MODEL" --ckpt_dir "$CKPT_DIR" --log_dir "$OUT_DIR" --device cuda
+  STATUS=$?
+fi
+
+echo "Finish: $(date)"
+echo "Exit status: $STATUS"
+exit "$STATUS"

@@ -1,0 +1,26 @@
+#!/bin/bash
+# Pha 1: luu xac suat/dac trung theo cua so, EEGNet seed 2025,
+# SEED s1 + DREAMER-V + AMIGOS-V (chay tuan tu). Chi danh gia lai checkpoint, khong huan luyen.
+#   qsub jobs/phase1_dump.pbs            (thu nhanh: qsub -v MAX_FOLDS=1 jobs/phase1_dump.pbs)
+#PBS -q sharedgpu
+#PBS -l select=1:ncpus=4:mem=24gb:gpu_slots=1
+#PBS -l walltime=06:00:00
+#PBS -N phase1_dump
+#PBS -j oe
+set -uo pipefail
+umask 027
+export CUDA_MPS_PIPE_DIRECTORY=/dev/null PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+export NCPUS="${NCPUS:-4}" OMP_NUM_THREADS="${NCPUS:-4}"
+CODE="${KAPA_ROOT:-$PBS_O_WORKDIR}"
+PY=python
+OUT="${PHASE1_OUT:-$CODE/dumps/phase1}"; mkdir -p "$OUT/logs"; cd "$OUT" || exit 1
+exec >"$OUT/logs/phase1_dump_${PBS_JOBID:-manual}.log" 2>&1
+export MAX_FOLDS="${MAX_FOLDS:-0}" OUT_DIR="$OUT" BACKBONE=eegnet SEED=2025
+echo "Start: $(date) Host: $(hostname) MAX_FOLDS=$MAX_FOLDS"
+STATUS=0
+for spec in "SEED:-" "DREAMER:V" "AMIGOS:V"; do
+  ds="${spec%%:*}"; lt="${spec##*:}"
+  echo "########## $ds $lt $(date)"
+  DATASET="$ds" LABEL_TYPE="${lt/-/V}" SESSION=1 "$PY" "$CODE/scripts/phase1_dump_stream.py" || { STATUS=$?; echo "FAIL $ds"; break; }
+done
+echo "Finish: $(date)"; echo "Exit status: $STATUS"; exit "$STATUS"

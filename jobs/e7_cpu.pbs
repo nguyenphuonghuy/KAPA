@@ -1,0 +1,64 @@
+#!/bin/bash
+# E7 (2026-11-23) X2/X3/X4: bo loc moi tren moi dump, song song.
+#   qsub -v DUMP_ROOT=<dump>,OUT_ROOT=<ket qua>,E7_FILTERS=<f1>+<f2>[,REAL_ROOT=<real_dump>][,PROJECT_ROOT_OVERRIDE=..] jobs/e7_cpu.pbs
+# Moi dump (khong ghi de, moi buoc tu choi file da co):
+#   A  phase1_filters.py   chon sieu tham so tren nguoi kiem dinh (order, shuf) + ket qua nguoi kiem thu -> filters/
+#   B  phase3_mismatch.py  chon tren dong theo trial, kiem thu tren dong xao tron                       -> mismatch/
+#   C  phase5_revmismatch.py chon tren dong xao tron, kiem thu tren dong theo trial (X1 chieu nguoc)      -> revmismatch/
+#   D  phase4_probe.py     dong tham do (khoi, trial ngan, 32 cua so dau, doi dang) neu co REAL_ROOT/<dump> -> probe/
+# Kem kiem hoi quy: chay lai phase1_filters.py (FILTERS=none,kapa_momd_n32; INPUTS=bn_cum) tren REGRESS_DUMP, so voi
+# REGRESS_REF (xac nhan them ham E7 vao temporal_filters.py khong doi ket qua KaPA cu).
+#PBS -q sharedgpu
+#PBS -l select=1:ncpus=8:mem=16gb:gpu_slots=1
+#PBS -l walltime=06:00:00
+#PBS -N e7_cpu
+#PBS -j oe
+set -uo pipefail
+umask 027
+export CUDA_MPS_PIPE_DIRECTORY=/dev/null PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+CODE="${KAPA_ROOT:-$PBS_O_WORKDIR}"
+PY=python
+: "${DUMP_ROOT:?}" "${OUT_ROOT:?}" "${E7_FILTERS:?}"
+F="none,${E7_FILTERS//+/,}"
+mkdir -p "$OUT_ROOT"/{filters,mismatch,revmismatch,probe}
+if ls "$OUT_ROOT"/filters/*.csv >/dev/null 2>&1; then echo "OUT_ROOT da co ket qua cu, dung" >&2; exit 3; fi
+ls -d "$DUMP_ROOT"/*_seed20* >/dev/null 2>&1 || { echo "DUMP_ROOT khong co dump" >&2; exit 4; }
+cd "$CODE" || exit 1
+exec >"$OUT_ROOT/e7_cpu_${PBS_JOBID:-manual}.log" 2>&1
+NP="${NCPUS:-8}"
+echo "Start: $(date) Host: $(hostname) NP=$NP CODE=$CODE FILTERS=$F REAL_ROOT=${REAL_ROOT:-}"
+E7_INPUTS="${E7_INPUTS:-no_tta,bn_cum}"; export E7_INPUTS="${E7_INPUTS//+/,}"  # X5: them bn_adapt (qsub -v dung +)
+export PY OUT_ROOT F
+export REAL_ROOT="${REAL_ROOT:-}"
+ls -d "$DUMP_ROOT"/*_seed20* | sort -r | xargs -P "$NP" -I{} bash -c '
+  n=$(basename "{}"); t0=$(date +%s); ok=1
+  FILTERS="$F" INPUTS="$E7_INPUTS" DUMP_DIR="{}" OUT_CSV="$OUT_ROOT/filters/${n}_filters.csv" \
+    nice "$PY" scripts/analysis/phase1_filters.py > "$OUT_ROOT/filters/${n}.log" 2>&1 || ok=0
+  [ $ok = 1 ] && { MM_FILTERS="$F" HP_DIRS="$OUT_ROOT/filters" DUMP_DIR="{}" OUT_CSV="$OUT_ROOT/mismatch/${n}_filters.csv" \
+    nice "$PY" scripts/analysis/phase3_mismatch.py > "$OUT_ROOT/mismatch/${n}.log" 2>&1 || ok=0; }
+  [ $ok = 1 ] && { RM_FILTERS="$F" HP_DIRS="$OUT_ROOT/filters" DUMP_DIR="{}" OUT_CSV="$OUT_ROOT/revmismatch/${n}_filters.csv" \
+    nice "$PY" scripts/analysis/phase5_revmismatch.py > "$OUT_ROOT/revmismatch/${n}.log" 2>&1 || ok=0; }
+  if [ $ok = 1 ] && [ -n "$REAL_ROOT" ] && [ -d "$REAL_ROOT/$n" ]; then
+    FILTERS="$F" HP_DIRS="$OUT_ROOT/filters" REAL_DIR="$REAL_ROOT" DUMP_DIR="{}" OUT_CSV="$OUT_ROOT/probe/${n}_probe.csv" \
+      nice "$PY" scripts/analysis/phase4_probe.py > "$OUT_ROOT/probe/${n}.log" 2>&1 || ok=0
+  fi
+  [ $ok = 1 ] && echo "OK $n $(( $(date +%s) - t0 ))s" || echo "FAIL $n"'
+N_ALL=$(ls -d "$DUMP_ROOT"/*_seed20* | wc -l)
+N_OK=$(grep -l SUCCESS "$OUT_ROOT"/revmismatch/*.log 2>/dev/null | wc -l)
+echo "E7: $N_OK/$N_ALL (probe: $(grep -l SUCCESS "$OUT_ROOT"/probe/*.log 2>/dev/null | wc -l))"
+S=0; { [ "$N_ALL" -gt 0 ] && [ "$N_OK" -eq "$N_ALL" ]; } || S=1
+if [ -n "${REGRESS_DUMP:-}" ]; then
+  R="$OUT_ROOT/regress"; mkdir -p "$R"; n=$(basename "$REGRESS_DUMP")
+  FILTERS=none,kapa_momd_n32 INPUTS=no_tta,bn_cum DUMP_DIR="$REGRESS_DUMP" OUT_CSV="$R/${n}_filters.csv" \
+    "$PY" scripts/analysis/phase1_filters.py > "$R/${n}.log" 2>&1 || S=1
+  "$PY" - "$R/${n}_filters.csv" "$REGRESS_REF/${n}_filters.csv" <<'PYEOF' || S=1
+import csv, sys
+key = lambda r: (r["scenario"], r["input"], r["filter"], r["subject_id"])
+new = {key(r): r for r in csv.DictReader(open(sys.argv[1]))}
+old = {key(r): r for r in csv.DictReader(open(sys.argv[2])) if key(r) in new}
+assert len(new) > 0 and set(new) == set(old), ("tap dong khac", len(new), len(old))
+bad = [k for k in new if new[k] != old[k]]
+print("REGRESS", "OK" if not bad else f"KHAC {len(bad)}", len(new), "dong"); sys.exit(1 if bad else 0)
+PYEOF
+fi
+echo "Finish: $(date)"; echo "Exit status: $S"; exit $S

@@ -1,0 +1,457 @@
+row,metric,hyp,scenario,comparator,dataset,backbone,predicted_sign,n,delta,pct_lo,pct_hi,bca_lo,bca_hi,st_pct,st_bca
+0,acc,H1,order,BN-Adapt,SEED_s2,eegnet,1,15,0.164,0.1389,0.19,0.1383,0.1893,+,+
+1,acc,H1,order,BN-Adapt,SEED_s2,deepconvnet,1,15,0.1293,0.109,0.1508,0.1092,0.1518,+,+
+2,acc,H1,order,BN-Adapt,SEED_s2,shallowconvnet,1,15,0.1677,0.144,0.1931,0.1453,0.1938,+,+
+3,acc,H1,order,BN-Adapt,SEED_s3,eegnet,1,15,0.1795,0.1407,0.2149,0.1382,0.2121,+,+
+4,acc,H1,order,BN-Adapt,SEED_s3,deepconvnet,1,15,0.1484,0.1227,0.1738,0.1217,0.1713,+,+
+5,acc,H1,order,BN-Adapt,SEED_s3,shallowconvnet,1,15,0.21,0.1569,0.2572,0.1548,0.2559,+,+
+6,acc,H1,order,BN-Adapt,SEED_IV_s2,eegnet,1,15,0.0377,0.0266,0.0495,0.0265,0.0494,+,+
+7,acc,H1,order,BN-Adapt,SEED_IV_s2,deepconvnet,1,15,0.0649,0.035,0.0964,0.0364,0.0995,+,+
+8,acc,H1,order,BN-Adapt,SEED_IV_s2,shallowconvnet,1,15,0.1004,0.0725,0.1264,0.0685,0.1229,+,+
+9,acc,H1,order,BN-Adapt,SEED_IV_s3,eegnet,1,15,0.0677,0.0496,0.0857,0.0483,0.0845,+,+
+10,acc,H1,order,BN-Adapt,SEED_IV_s3,deepconvnet,1,15,0.0679,0.05,0.087,0.052,0.0893,+,+
+11,acc,H1,order,BN-Adapt,SEED_IV_s3,shallowconvnet,1,15,0.1367,0.1004,0.1709,0.0982,0.1693,+,+
+12,acc,H2,xshuf,HMM co dinh,SEED_s2,eegnet,1,15,0.0526,0.0417,0.0654,0.0425,0.0675,+,+
+13,acc,H2,xshuf,HMM co dinh,SEED_s2,deepconvnet,1,15,0.053,0.0405,0.0648,0.0404,0.0647,+,+
+14,acc,H2,xshuf,HMM co dinh,SEED_s2,shallowconvnet,1,15,0.0624,0.0482,0.0757,0.0465,0.0744,+,+
+15,acc,H2,xshuf,HMM co dinh,SEED_s3,eegnet,1,15,0.0772,0.0637,0.0917,0.064,0.092,+,+
+16,acc,H2,xshuf,HMM co dinh,SEED_s3,deepconvnet,1,15,0.0562,0.0458,0.0667,0.0459,0.067,+,+
+17,acc,H2,xshuf,HMM co dinh,SEED_s3,shallowconvnet,1,15,0.0794,0.0703,0.0886,0.0701,0.0885,+,+
+18,acc,H2,xshuf,HMM co dinh,SEED_IV_s2,eegnet,1,15,0.0207,0.0153,0.0266,0.0156,0.027,+,+
+19,acc,H2,xshuf,HMM co dinh,SEED_IV_s2,deepconvnet,1,15,0.0497,0.0366,0.0648,0.0382,0.0675,+,+
+20,acc,H2,xshuf,HMM co dinh,SEED_IV_s2,shallowconvnet,1,15,0.0629,0.0505,0.0749,0.0499,0.0745,+,+
+21,acc,H2,xshuf,HMM co dinh,SEED_IV_s3,eegnet,1,15,0.0472,0.0327,0.0604,0.0327,0.0605,+,+
+22,acc,H2,xshuf,HMM co dinh,SEED_IV_s3,deepconvnet,1,15,0.0552,0.0366,0.0735,0.0377,0.0747,+,+
+23,acc,H2,xshuf,HMM co dinh,SEED_IV_s3,shallowconvnet,1,15,0.0787,0.0536,0.1021,0.0541,0.1025,+,+
+24,acc,H2,xshuf,LDS,SEED_s2,eegnet,1,15,0.0829,0.0667,0.1007,0.0675,0.1023,+,+
+25,acc,H2,xshuf,LDS,SEED_s2,deepconvnet,1,15,0.0775,0.06,0.0958,0.0609,0.0972,+,+
+26,acc,H2,xshuf,LDS,SEED_s2,shallowconvnet,1,15,0.0737,0.0546,0.0931,0.0549,0.0936,+,+
+27,acc,H2,xshuf,LDS,SEED_s3,eegnet,1,15,0.0952,0.0747,0.1155,0.074,0.1145,+,+
+28,acc,H2,xshuf,LDS,SEED_s3,deepconvnet,1,15,0.0657,0.0537,0.0789,0.0552,0.0818,+,+
+29,acc,H2,xshuf,LDS,SEED_s3,shallowconvnet,1,15,0.0997,0.0779,0.1232,0.0791,0.124,+,+
+30,acc,H2,xshuf,LDS,SEED_IV_s2,eegnet,1,15,0.0184,0.0134,0.0236,0.0136,0.0238,+,+
+31,acc,H2,xshuf,LDS,SEED_IV_s2,deepconvnet,1,15,0.0537,0.0399,0.0698,0.0415,0.0726,+,+
+32,acc,H2,xshuf,LDS,SEED_IV_s2,shallowconvnet,1,15,0.0564,0.0436,0.0695,0.0447,0.0703,+,+
+33,acc,H2,xshuf,LDS,SEED_IV_s3,eegnet,1,15,0.0659,0.0456,0.0865,0.0473,0.0886,+,+
+34,acc,H2,xshuf,LDS,SEED_IV_s3,deepconvnet,1,15,0.0752,0.0487,0.1033,0.0521,0.1064,+,+
+35,acc,H2,xshuf,LDS,SEED_IV_s3,shallowconvnet,1,15,0.0922,0.062,0.1216,0.065,0.124,+,+
+36,acc,H2,xshuf,OATTA,SEED_s2,eegnet,1,15,0.028,0.0209,0.035,0.0216,0.0362,+,+
+37,acc,H2,xshuf,OATTA,SEED_s2,deepconvnet,1,15,0.0168,0.011,0.0221,0.0107,0.0218,+,+
+38,acc,H2,xshuf,OATTA,SEED_s2,shallowconvnet,1,15,0.0418,0.0303,0.0545,0.0314,0.0557,+,+
+39,acc,H2,xshuf,OATTA,SEED_s3,eegnet,1,15,0.0429,0.0346,0.0514,0.0344,0.0513,+,+
+40,acc,H2,xshuf,OATTA,SEED_s3,deepconvnet,1,15,0.0235,0.0164,0.0302,0.0164,0.0302,+,+
+41,acc,H2,xshuf,OATTA,SEED_s3,shallowconvnet,1,15,0.051,0.0387,0.0643,0.0399,0.0659,+,+
+42,acc,H2,xshuf,OATTA,SEED_IV_s2,eegnet,1,15,0.0176,0.0133,0.0217,0.013,0.0216,+,+
+43,acc,H2,xshuf,OATTA,SEED_IV_s2,deepconvnet,1,15,0.0275,0.0186,0.0374,0.0194,0.0384,+,+
+44,acc,H2,xshuf,OATTA,SEED_IV_s2,shallowconvnet,1,15,0.0566,0.045,0.0693,0.0457,0.07,+,+
+45,acc,H2,xshuf,OATTA,SEED_IV_s3,eegnet,1,15,0.0287,0.019,0.0378,0.019,0.038,+,+
+46,acc,H2,xshuf,OATTA,SEED_IV_s3,deepconvnet,1,15,0.03,0.0174,0.0433,0.0181,0.0444,+,+
+47,acc,H2,xshuf,OATTA,SEED_IV_s3,shallowconvnet,1,15,0.0726,0.0479,0.0968,0.0487,0.0988,+,+
+48,acc,H3a,block2-16,OATTA-LLR,SEED_s2,eegnet,1,15,0.0037,0.002,0.0056,0.0021,0.0058,+,+
+49,acc,H3a,block2-16,OATTA-LLR,SEED_s2,deepconvnet,1,15,0.0017,-0.0002,0.0036,-0.0004,0.0035,0,0
+50,acc,H3a,block2-16,OATTA-LLR,SEED_s2,shallowconvnet,1,15,0.0094,0.0057,0.0133,0.0061,0.0137,+,+
+51,acc,H3a,block2-16,OATTA-LLR,SEED_s3,eegnet,1,15,0.0057,0.0037,0.0076,0.0036,0.0075,+,+
+52,acc,H3a,block2-16,OATTA-LLR,SEED_s3,deepconvnet,1,15,0.0036,0.0018,0.0053,0.0017,0.0052,+,+
+53,acc,H3a,block2-16,OATTA-LLR,SEED_s3,shallowconvnet,1,15,0.0089,0.0057,0.0121,0.0054,0.0119,+,+
+54,acc,H3a,block2-16,OATTA-LLR,SEED_IV_s2,eegnet,1,15,0.007,0.0031,0.0111,0.003,0.011,+,+
+55,acc,H3a,block2-16,OATTA-LLR,SEED_IV_s2,deepconvnet,1,15,0.0068,0.0048,0.0093,0.0049,0.0096,+,+
+56,acc,H3a,block2-16,OATTA-LLR,SEED_IV_s2,shallowconvnet,1,15,0.024,0.0193,0.0296,0.0199,0.0305,+,+
+57,acc,H3a,block2-16,OATTA-LLR,SEED_IV_s3,eegnet,1,15,0.0089,0.006,0.0114,0.0059,0.0113,+,+
+58,acc,H3a,block2-16,OATTA-LLR,SEED_IV_s3,deepconvnet,1,15,0.0033,0.0001,0.0063,0.0002,0.0063,+,+
+59,acc,H3a,block2-16,OATTA-LLR,SEED_IV_s3,shallowconvnet,1,15,0.03,0.0181,0.0419,0.019,0.0434,+,+
+60,acc,H3b,trunc8,OATTA-LLR,SEED_s2,eegnet,1,15,0.029,0.0168,0.0412,0.0172,0.0417,+,+
+61,acc,H3b,trunc8,OATTA-LLR,SEED_s2,deepconvnet,1,15,0.0125,0.0017,0.0218,0.0019,0.0219,+,+
+62,acc,H3b,trunc8,OATTA-LLR,SEED_s2,shallowconvnet,1,15,0.0499,0.0368,0.0642,0.0381,0.0655,+,+
+63,acc,H3b,trunc8,OATTA-LLR,SEED_s3,eegnet,1,15,0.0343,0.0212,0.0489,0.0212,0.049,+,+
+64,acc,H3b,trunc8,OATTA-LLR,SEED_s3,deepconvnet,1,15,0.0162,0.0118,0.0202,0.0112,0.0199,+,+
+65,acc,H3b,trunc8,OATTA-LLR,SEED_s3,shallowconvnet,1,15,0.0477,0.0392,0.0566,0.0396,0.057,+,+
+66,acc,H3b,trunc8,OATTA-LLR,SEED_IV_s2,eegnet,1,15,0.0089,-0.0019,0.0186,-0.0025,0.0183,0,0
+67,acc,H3b,trunc8,OATTA-LLR,SEED_IV_s2,deepconvnet,1,15,0.0053,-0.0022,0.0115,-0.0038,0.0108,0,0
+68,acc,H3b,trunc8,OATTA-LLR,SEED_IV_s2,shallowconvnet,1,15,0.0284,0.0157,0.0415,0.0163,0.0426,+,+
+69,acc,H3b,trunc8,OATTA-LLR,SEED_IV_s3,eegnet,1,15,0.0061,-0.0053,0.0172,-0.0051,0.0172,0,0
+70,acc,H3b,trunc8,OATTA-LLR,SEED_IV_s3,deepconvnet,1,15,0.0102,0.0024,0.0186,0.0026,0.019,+,+
+71,acc,H3b,trunc8,OATTA-LLR,SEED_IV_s3,shallowconvnet,1,15,0.0224,0.0098,0.034,0.0099,0.0342,+,+
+72,acc,H4,prefix32,OATTA-LLR,SEED_s2,eegnet,-1,15,0.0121,-0.0083,0.0333,-0.0063,0.0346,0,0
+73,acc,H4,prefix32,OATTA-LLR,SEED_s2,deepconvnet,-1,15,0.0063,-0.0054,0.0183,-0.0042,0.0196,0,0
+74,acc,H4,prefix32,OATTA-LLR,SEED_s2,shallowconvnet,-1,15,-0.0167,-0.0471,0.015,-0.0504,0.0125,0,0
+75,acc,H4,prefix32,OATTA-LLR,SEED_s3,eegnet,-1,15,0.0383,0.0121,0.0658,0.0121,0.0654,+,+
+76,acc,H4,prefix32,OATTA-LLR,SEED_s3,deepconvnet,-1,15,0.0046,-0.0029,0.0121,-0.0037,0.0117,0,0
+77,acc,H4,prefix32,OATTA-LLR,SEED_s3,shallowconvnet,-1,15,-0.0058,-0.0292,0.0208,-0.0271,0.024,0,0
+78,acc,H4,prefix32,OATTA-LLR,SEED_IV_s2,eegnet,-1,15,-0.0804,-0.1171,-0.0446,-0.1179,-0.045,-,-
+79,acc,H4,prefix32,OATTA-LLR,SEED_IV_s2,deepconvnet,-1,15,-0.0358,-0.0654,-0.0096,-0.069,-0.0112,-,-
+80,acc,H4,prefix32,OATTA-LLR,SEED_IV_s2,shallowconvnet,-1,15,-0.0421,-0.1058,0.0104,-0.1136,0.0067,0,0
+81,acc,H4,prefix32,OATTA-LLR,SEED_IV_s3,eegnet,-1,15,-0.1454,-0.1996,-0.0958,-0.1992,-0.0954,-,-
+82,acc,H4,prefix32,OATTA-LLR,SEED_IV_s3,deepconvnet,-1,15,-0.0767,-0.1117,-0.0404,-0.1127,-0.0412,-,-
+83,acc,H4,prefix32,OATTA-LLR,SEED_IV_s3,shallowconvnet,-1,15,-0.0767,-0.1229,-0.0338,-0.1256,-0.035,-,-
+84,acc,bao_kem,order,OATTA-LLR,SEED_s2,eegnet,0,15,0.0001,-0.002,0.0024,-0.0019,0.0026,0,0
+85,acc,bao_kem,order,OATTA-LLR,SEED_s2,deepconvnet,0,15,0.0013,-0.0013,0.0041,-0.0012,0.0043,0,0
+86,acc,bao_kem,order,OATTA-LLR,SEED_s2,shallowconvnet,0,15,0.0008,-0.0026,0.0046,-0.0025,0.0047,0,0
+87,acc,bao_kem,order,OATTA-LLR,SEED_s3,eegnet,0,15,-0.0026,-0.0057,0.0003,-0.0059,0.0001,0,0
+88,acc,bao_kem,order,OATTA-LLR,SEED_s3,deepconvnet,0,15,0.0021,-0.0002,0.0044,-0.0001,0.0044,0,0
+89,acc,bao_kem,order,OATTA-LLR,SEED_s3,shallowconvnet,0,15,0.0001,-0.0032,0.0034,-0.0032,0.0033,0,0
+90,acc,bao_kem,order,OATTA-LLR,SEED_IV_s2,eegnet,0,15,-0.0134,-0.0184,-0.0087,-0.0191,-0.0091,-,-
+91,acc,bao_kem,order,OATTA-LLR,SEED_IV_s2,deepconvnet,0,15,-0.0006,-0.0046,0.0034,-0.0047,0.0033,0,0
+92,acc,bao_kem,order,OATTA-LLR,SEED_IV_s2,shallowconvnet,0,15,-0.0009,-0.006,0.0041,-0.0063,0.004,0,0
+93,acc,bao_kem,order,OATTA-LLR,SEED_IV_s3,eegnet,0,15,-0.0108,-0.0184,-0.0031,-0.0178,-0.0027,-,-
+94,acc,bao_kem,order,OATTA-LLR,SEED_IV_s3,deepconvnet,0,15,-0.003,-0.0053,-0.0006,-0.0053,-0.0006,-,-
+95,acc,bao_kem,order,OATTA-LLR,SEED_IV_s3,shallowconvnet,0,15,-0.0051,-0.0145,0.003,-0.0157,0.0018,0,0
+96,acc,bao_kem,order,HMM co dinh,SEED_s2,eegnet,0,15,-0.0051,-0.0104,0.0003,-0.0103,0.0004,0,0
+97,acc,bao_kem,order,HMM co dinh,SEED_s2,deepconvnet,0,15,-0.0002,-0.0039,0.0036,-0.0039,0.0036,0,0
+98,acc,bao_kem,order,HMM co dinh,SEED_s2,shallowconvnet,0,15,0.0006,-0.0034,0.0048,-0.0033,0.0048,0,0
+99,acc,bao_kem,order,HMM co dinh,SEED_s3,eegnet,0,15,-0.0101,-0.0161,-0.0037,-0.016,-0.0035,-,-
+100,acc,bao_kem,order,HMM co dinh,SEED_s3,deepconvnet,0,15,-0.0014,-0.0041,0.0013,-0.0042,0.0013,0,0
+101,acc,bao_kem,order,HMM co dinh,SEED_s3,shallowconvnet,0,15,-0.0015,-0.0066,0.0034,-0.0069,0.0028,0,0
+102,acc,bao_kem,order,HMM co dinh,SEED_IV_s2,eegnet,0,15,-0.0155,-0.0223,-0.0079,-0.0221,-0.0077,-,-
+103,acc,bao_kem,order,HMM co dinh,SEED_IV_s2,deepconvnet,0,15,-0.0033,-0.0074,0.0006,-0.0074,0.0005,0,0
+104,acc,bao_kem,order,HMM co dinh,SEED_IV_s2,shallowconvnet,0,15,-0.0055,-0.0112,-0.0001,-0.0117,-0.0005,-,-
+105,acc,bao_kem,order,HMM co dinh,SEED_IV_s3,eegnet,0,15,-0.0068,-0.013,0.0004,-0.0126,0.0012,0,0
+106,acc,bao_kem,order,HMM co dinh,SEED_IV_s3,deepconvnet,0,15,-0.0045,-0.0078,-0.0013,-0.008,-0.0014,-,-
+107,acc,bao_kem,order,HMM co dinh,SEED_IV_s3,shallowconvnet,0,15,-0.008,-0.0154,-0.0014,-0.017,-0.0022,-,-
+108,acc,bao_kem,order,LDS,SEED_s2,eegnet,0,15,-0.003,-0.0103,0.003,-0.0124,0.0022,0,0
+109,acc,bao_kem,order,LDS,SEED_s2,deepconvnet,0,15,0.001,-0.0054,0.0068,-0.006,0.0063,0,0
+110,acc,bao_kem,order,LDS,SEED_s2,shallowconvnet,0,15,0.0016,-0.0031,0.0066,-0.0028,0.007,0,0
+111,acc,bao_kem,order,LDS,SEED_s3,eegnet,0,15,-0.0014,-0.0056,0.0026,-0.0064,0.002,0,0
+112,acc,bao_kem,order,LDS,SEED_s3,deepconvnet,0,15,0.0008,-0.0022,0.0036,-0.0025,0.0034,0,0
+113,acc,bao_kem,order,LDS,SEED_s3,shallowconvnet,0,15,0.0056,0.0015,0.0097,0.0011,0.0094,+,+
+114,acc,bao_kem,order,LDS,SEED_IV_s2,eegnet,0,15,-0.0159,-0.0236,-0.0081,-0.0231,-0.0077,-,-
+115,acc,bao_kem,order,LDS,SEED_IV_s2,deepconvnet,0,15,-0.0013,-0.0059,0.0035,-0.0058,0.0036,0,0
+116,acc,bao_kem,order,LDS,SEED_IV_s2,shallowconvnet,0,15,-0.0034,-0.0096,0.0026,-0.0105,0.002,0,0
+117,acc,bao_kem,order,LDS,SEED_IV_s3,eegnet,0,15,-0.0037,-0.0197,0.0111,-0.0188,0.0115,0,0
+118,acc,bao_kem,order,LDS,SEED_IV_s3,deepconvnet,0,15,-0.0011,-0.0096,0.0074,-0.0098,0.0074,0,0
+119,acc,bao_kem,order,LDS,SEED_IV_s3,shallowconvnet,0,15,-0.001,-0.0117,0.0086,-0.013,0.0077,0,0
+120,acc,bao_kem,order,CumBN,SEED_s2,eegnet,0,15,0.0177,0.0095,0.0255,0.0089,0.0252,+,+
+121,acc,bao_kem,order,CumBN,SEED_s2,deepconvnet,0,15,0.0068,-0.0,0.0134,0.0001,0.0136,0,+
+122,acc,bao_kem,order,CumBN,SEED_s2,shallowconvnet,0,15,0.0158,0.0064,0.0252,0.0064,0.0252,+,+
+123,acc,bao_kem,order,CumBN,SEED_s3,eegnet,0,15,0.0244,0.0152,0.0332,0.0156,0.0335,+,+
+124,acc,bao_kem,order,CumBN,SEED_s3,deepconvnet,0,15,0.0111,0.0053,0.0167,0.0055,0.0171,+,+
+125,acc,bao_kem,order,CumBN,SEED_s3,shallowconvnet,0,15,0.0279,0.016,0.0405,0.0162,0.0408,+,+
+126,acc,bao_kem,order,CumBN,SEED_IV_s2,eegnet,0,15,0.0174,0.012,0.023,0.0118,0.0228,+,+
+127,acc,bao_kem,order,CumBN,SEED_IV_s2,deepconvnet,0,15,0.0229,0.0135,0.0318,0.0139,0.0322,+,+
+128,acc,bao_kem,order,CumBN,SEED_IV_s2,shallowconvnet,0,15,0.0419,0.0268,0.0554,0.0261,0.0551,+,+
+129,acc,bao_kem,order,CumBN,SEED_IV_s3,eegnet,0,15,0.0199,0.0139,0.0259,0.0135,0.0255,+,+
+130,acc,bao_kem,order,CumBN,SEED_IV_s3,deepconvnet,0,15,0.0155,0.0095,0.0217,0.0097,0.0222,+,+
+131,acc,bao_kem,order,CumBN,SEED_IV_s3,shallowconvnet,0,15,0.0358,0.0212,0.0493,0.0212,0.0493,+,+
+132,acc,bao_kem,xshuf,CumBN,SEED_s2,eegnet,0,15,-0.0039,-0.0063,-0.0016,-0.0067,-0.0018,-,-
+133,acc,bao_kem,xshuf,CumBN,SEED_s2,deepconvnet,0,15,-0.0014,-0.0027,-0.0001,-0.0027,-0.0001,-,-
+134,acc,bao_kem,xshuf,CumBN,SEED_s2,shallowconvnet,0,15,-0.0114,-0.0157,-0.0072,-0.0166,-0.0076,-,-
+135,acc,bao_kem,xshuf,CumBN,SEED_s3,eegnet,0,15,-0.0037,-0.0057,-0.0019,-0.0061,-0.0021,-,-
+136,acc,bao_kem,xshuf,CumBN,SEED_s3,deepconvnet,0,15,-0.0036,-0.0051,-0.0021,-0.0052,-0.0021,-,-
+137,acc,bao_kem,xshuf,CumBN,SEED_s3,shallowconvnet,0,15,-0.0126,-0.0191,-0.0073,-0.0206,-0.0078,-,-
+138,acc,bao_kem,xshuf,CumBN,SEED_IV_s2,eegnet,0,15,-0.0032,-0.006,-0.0008,-0.0064,-0.001,-,-
+139,acc,bao_kem,xshuf,CumBN,SEED_IV_s2,deepconvnet,0,15,0.0003,-0.001,0.0016,-0.001,0.0016,0,0
+140,acc,bao_kem,xshuf,CumBN,SEED_IV_s2,shallowconvnet,0,15,-0.0197,-0.0278,-0.0122,-0.0283,-0.0125,-,-
+141,acc,bao_kem,xshuf,CumBN,SEED_IV_s3,eegnet,0,15,-0.0047,-0.0071,-0.0023,-0.0069,-0.0021,-,-
+142,acc,bao_kem,xshuf,CumBN,SEED_IV_s3,deepconvnet,0,15,-0.0054,-0.0082,-0.0031,-0.0093,-0.0035,-,-
+143,acc,bao_kem,xshuf,CumBN,SEED_IV_s3,shallowconvnet,0,15,-0.0134,-0.0201,-0.0083,-0.0232,-0.0093,-,-
+144,acc,bao_kem,xshuf,OATTA-LLR,SEED_s2,eegnet,0,15,-0.0003,-0.0024,0.0017,-0.0024,0.0017,0,0
+145,acc,bao_kem,xshuf,OATTA-LLR,SEED_s2,deepconvnet,0,15,0.0007,-0.0006,0.002,-0.0005,0.0021,0,0
+146,acc,bao_kem,xshuf,OATTA-LLR,SEED_s2,shallowconvnet,0,15,0.0042,-0.0004,0.0095,-0.0002,0.0099,0,0
+147,acc,bao_kem,xshuf,OATTA-LLR,SEED_s3,eegnet,0,15,0.0011,-0.0009,0.0029,-0.0013,0.0026,0,0
+148,acc,bao_kem,xshuf,OATTA-LLR,SEED_s3,deepconvnet,0,15,-0.0009,-0.0024,0.0003,-0.0024,0.0003,0,0
+149,acc,bao_kem,xshuf,OATTA-LLR,SEED_s3,shallowconvnet,0,15,-0.0012,-0.006,0.0033,-0.0056,0.0036,0,0
+150,acc,bao_kem,xshuf,OATTA-LLR,SEED_IV_s2,eegnet,0,15,0.006,0.0027,0.0096,0.0027,0.0097,+,+
+151,acc,bao_kem,xshuf,OATTA-LLR,SEED_IV_s2,deepconvnet,0,15,0.0017,-0.0009,0.0046,-0.0007,0.0049,0,0
+152,acc,bao_kem,xshuf,OATTA-LLR,SEED_IV_s2,shallowconvnet,0,15,0.0244,0.0181,0.0313,0.0189,0.0323,+,+
+153,acc,bao_kem,xshuf,OATTA-LLR,SEED_IV_s3,eegnet,0,15,0.0108,0.0054,0.0164,0.0055,0.0165,+,+
+154,acc,bao_kem,xshuf,OATTA-LLR,SEED_IV_s3,deepconvnet,0,15,0.0028,-0.0006,0.0075,-0.0001,0.0093,0,0
+155,acc,bao_kem,xshuf,OATTA-LLR,SEED_IV_s3,shallowconvnet,0,15,0.0402,0.0221,0.0594,0.0242,0.0614,+,+
+156,acc,bao_kem,block1,OATTA-LLR,SEED_s2,eegnet,0,15,0.002,0.0005,0.0033,0.0004,0.0032,+,+
+157,acc,bao_kem,block1,OATTA-LLR,SEED_s2,deepconvnet,0,15,-0.0008,-0.0027,0.0008,-0.003,0.0006,0,0
+158,acc,bao_kem,block1,OATTA-LLR,SEED_s2,shallowconvnet,0,15,0.0034,-0.0028,0.0094,-0.0029,0.0091,0,0
+159,acc,bao_kem,block1,OATTA-LLR,SEED_s3,eegnet,0,15,0.0012,-0.001,0.0034,-0.0011,0.0033,0,0
+160,acc,bao_kem,block1,OATTA-LLR,SEED_s3,deepconvnet,0,15,-0.0008,-0.002,0.0005,-0.0019,0.0007,0,0
+161,acc,bao_kem,block1,OATTA-LLR,SEED_s3,shallowconvnet,0,15,0.0002,-0.0035,0.0035,-0.0034,0.0036,0,0
+162,acc,bao_kem,block1,OATTA-LLR,SEED_IV_s2,eegnet,0,15,0.0087,0.0051,0.0128,0.0051,0.0128,+,+
+163,acc,bao_kem,block1,OATTA-LLR,SEED_IV_s2,deepconvnet,0,15,0.0026,0.0,0.0052,0.0002,0.0055,+,+
+164,acc,bao_kem,block1,OATTA-LLR,SEED_IV_s2,shallowconvnet,0,15,0.0254,0.02,0.0308,0.0202,0.0309,+,+
+165,acc,bao_kem,block1,OATTA-LLR,SEED_IV_s3,eegnet,0,15,0.0138,0.0071,0.021,0.007,0.0209,+,+
+166,acc,bao_kem,block1,OATTA-LLR,SEED_IV_s3,deepconvnet,0,15,0.0017,-0.001,0.0045,-0.0008,0.0048,0,0
+167,acc,bao_kem,block1,OATTA-LLR,SEED_IV_s3,shallowconvnet,0,15,0.0382,0.0211,0.0562,0.0228,0.0589,+,+
+168,acc,bao_kem,block64,OATTA-LLR,SEED_s2,eegnet,0,15,-0.0017,-0.0063,0.0032,-0.0059,0.0039,0,0
+169,acc,bao_kem,block64,OATTA-LLR,SEED_s2,deepconvnet,0,15,0.0041,0.002,0.0063,0.0019,0.0062,+,+
+170,acc,bao_kem,block64,OATTA-LLR,SEED_s2,shallowconvnet,0,15,0.004,-0.0002,0.0085,-0.0001,0.0086,0,0
+171,acc,bao_kem,block64,OATTA-LLR,SEED_s3,eegnet,0,15,-0.0045,-0.0085,-0.0005,-0.0087,-0.0006,-,-
+172,acc,bao_kem,block64,OATTA-LLR,SEED_s3,deepconvnet,0,15,0.0037,0.0002,0.0074,0.0002,0.0074,+,+
+173,acc,bao_kem,block64,OATTA-LLR,SEED_s3,shallowconvnet,0,15,-0.0006,-0.0037,0.0032,-0.0034,0.004,0,0
+174,acc,bao_kem,block64,OATTA-LLR,SEED_IV_s2,eegnet,0,15,-0.0013,-0.0084,0.005,-0.0096,0.0044,0,0
+175,acc,bao_kem,block64,OATTA-LLR,SEED_IV_s2,deepconvnet,0,15,0.0001,-0.0035,0.0042,-0.0033,0.0047,0,0
+176,acc,bao_kem,block64,OATTA-LLR,SEED_IV_s2,shallowconvnet,0,15,-0.0003,-0.0063,0.0061,-0.0064,0.0061,0,0
+177,acc,bao_kem,block64,OATTA-LLR,SEED_IV_s3,eegnet,0,15,0.0103,0.0018,0.0193,0.0022,0.0196,+,+
+178,acc,bao_kem,block64,OATTA-LLR,SEED_IV_s3,deepconvnet,0,15,0.006,0.0011,0.0108,0.0013,0.0111,+,+
+179,acc,bao_kem,block64,OATTA-LLR,SEED_IV_s3,shallowconvnet,0,15,0.0047,0.0,0.0098,0.0004,0.0103,+,+
+180,acc,bao_kem,trunc4,OATTA-LLR,SEED_s2,eegnet,0,15,0.0196,0.0082,0.0309,0.0078,0.0305,+,+
+181,acc,bao_kem,trunc4,OATTA-LLR,SEED_s2,deepconvnet,0,15,-0.0002,-0.0087,0.0073,-0.0104,0.0062,0,0
+182,acc,bao_kem,trunc4,OATTA-LLR,SEED_s2,shallowconvnet,0,15,0.0189,0.0044,0.0333,0.0051,0.034,+,+
+183,acc,bao_kem,trunc4,OATTA-LLR,SEED_s3,eegnet,0,15,0.0196,0.0042,0.0356,0.0049,0.0367,+,+
+184,acc,bao_kem,trunc4,OATTA-LLR,SEED_s3,deepconvnet,0,15,0.0122,-0.0004,0.0244,-0.0006,0.024,0,0
+185,acc,bao_kem,trunc4,OATTA-LLR,SEED_s3,shallowconvnet,0,15,0.0158,0.0044,0.0271,0.0044,0.0271,+,+
+186,acc,bao_kem,trunc4,OATTA-LLR,SEED_IV_s2,eegnet,0,15,0.0065,-0.0033,0.016,-0.0036,0.0157,0,0
+187,acc,bao_kem,trunc4,OATTA-LLR,SEED_IV_s2,deepconvnet,0,15,0.0163,0.006,0.0274,0.0062,0.0278,+,+
+188,acc,bao_kem,trunc4,OATTA-LLR,SEED_IV_s2,shallowconvnet,0,15,0.0265,0.0124,0.0406,0.0125,0.0408,+,+
+189,acc,bao_kem,trunc4,OATTA-LLR,SEED_IV_s3,eegnet,0,15,0.026,0.0176,0.0332,0.0171,0.0328,+,+
+190,acc,bao_kem,trunc4,OATTA-LLR,SEED_IV_s3,deepconvnet,0,15,0.0089,-0.0028,0.0222,-0.001,0.0245,0,0
+191,acc,bao_kem,trunc4,OATTA-LLR,SEED_IV_s3,shallowconvnet,0,15,0.046,0.0275,0.0669,0.0306,0.0728,+,+
+192,acc,bao_kem,trunc16,OATTA-LLR,SEED_s2,eegnet,0,15,0.0051,-0.0066,0.0152,-0.0074,0.0147,0,0
+193,acc,bao_kem,trunc16,OATTA-LLR,SEED_s2,deepconvnet,0,15,0.0048,-0.0015,0.0108,-0.0013,0.011,0,0
+194,acc,bao_kem,trunc16,OATTA-LLR,SEED_s2,shallowconvnet,0,15,0.0187,0.0099,0.0284,0.0109,0.0295,+,+
+195,acc,bao_kem,trunc16,OATTA-LLR,SEED_s3,eegnet,0,15,0.0111,0.0005,0.0209,-0.0002,0.0203,+,0
+196,acc,bao_kem,trunc16,OATTA-LLR,SEED_s3,deepconvnet,0,15,0.0061,0.0016,0.0103,0.0009,0.0098,+,+
+197,acc,bao_kem,trunc16,OATTA-LLR,SEED_s3,shallowconvnet,0,15,0.0244,0.0154,0.0343,0.0159,0.0358,+,+
+198,acc,bao_kem,trunc16,OATTA-LLR,SEED_IV_s2,eegnet,0,15,0.002,-0.008,0.0121,-0.008,0.0122,0,0
+199,acc,bao_kem,trunc16,OATTA-LLR,SEED_IV_s2,deepconvnet,0,15,0.0073,0.0014,0.0131,0.001,0.0128,+,+
+200,acc,bao_kem,trunc16,OATTA-LLR,SEED_IV_s2,shallowconvnet,0,15,0.0256,0.019,0.032,0.019,0.0319,+,+
+201,acc,bao_kem,trunc16,OATTA-LLR,SEED_IV_s3,eegnet,0,15,-0.0017,-0.0094,0.0052,-0.0102,0.0047,0,0
+202,acc,bao_kem,trunc16,OATTA-LLR,SEED_IV_s3,deepconvnet,0,15,0.0014,-0.0031,0.0056,-0.0038,0.0051,0,0
+203,acc,bao_kem,trunc16,OATTA-LLR,SEED_IV_s3,shallowconvnet,0,15,0.0094,-0.0002,0.0177,-0.0009,0.0171,0,0
+204,acc,bao_kem,o2s,OATTA-LLR,SEED_s2,eegnet,0,15,-0.0088,-0.0158,-0.002,-0.0159,-0.0024,-,-
+205,acc,bao_kem,o2s,OATTA-LLR,SEED_s2,deepconvnet,0,15,-0.005,-0.01,-0.0009,-0.0108,-0.0013,-,-
+206,acc,bao_kem,o2s,OATTA-LLR,SEED_s2,shallowconvnet,0,15,-0.0124,-0.0188,-0.0044,-0.0182,-0.0036,-,-
+207,acc,bao_kem,o2s,OATTA-LLR,SEED_s3,eegnet,0,15,-0.0171,-0.0249,-0.0095,-0.0249,-0.0096,-,-
+208,acc,bao_kem,o2s,OATTA-LLR,SEED_s3,deepconvnet,0,15,-0.012,-0.0188,-0.006,-0.0201,-0.0068,-,-
+209,acc,bao_kem,o2s,OATTA-LLR,SEED_s3,shallowconvnet,0,15,-0.0212,-0.0301,-0.0126,-0.0301,-0.0126,-,-
+210,acc,bao_kem,o2s,OATTA-LLR,SEED_IV_s2,eegnet,0,15,-0.0089,-0.0131,-0.0042,-0.0128,-0.0038,-,-
+211,acc,bao_kem,o2s,OATTA-LLR,SEED_IV_s2,deepconvnet,0,15,-0.0057,-0.0104,-0.0011,-0.0106,-0.0012,-,-
+212,acc,bao_kem,o2s,OATTA-LLR,SEED_IV_s2,shallowconvnet,0,15,0.0023,-0.0053,0.009,-0.0056,0.0088,0,0
+213,acc,bao_kem,o2s,OATTA-LLR,SEED_IV_s3,eegnet,0,15,-0.01,-0.017,-0.0036,-0.0171,-0.0036,-,-
+214,acc,bao_kem,o2s,OATTA-LLR,SEED_IV_s3,deepconvnet,0,15,-0.0068,-0.0116,-0.0018,-0.0116,-0.0019,-,-
+215,acc,bao_kem,o2s,OATTA-LLR,SEED_IV_s3,shallowconvnet,0,15,-0.004,-0.0129,0.0036,-0.0129,0.0036,0,0
+216,acc,bao_kem,s2o,OATTA-LLR,SEED_s2,eegnet,0,15,0.0012,-0.0026,0.005,-0.0025,0.0051,0,0
+217,acc,bao_kem,s2o,OATTA-LLR,SEED_s2,deepconvnet,0,15,0.0032,0.0008,0.0054,0.0009,0.0057,+,+
+218,acc,bao_kem,s2o,OATTA-LLR,SEED_s2,shallowconvnet,0,15,0.003,-0.0007,0.0067,-0.0007,0.0067,0,0
+219,acc,bao_kem,s2o,OATTA-LLR,SEED_s3,eegnet,0,15,0.0001,-0.0037,0.0039,-0.0039,0.0038,0,0
+220,acc,bao_kem,s2o,OATTA-LLR,SEED_s3,deepconvnet,0,15,0.0016,-0.0003,0.0033,-0.0006,0.0031,0,0
+221,acc,bao_kem,s2o,OATTA-LLR,SEED_s3,shallowconvnet,0,15,0.0013,-0.0021,0.0051,-0.0016,0.0063,0,0
+222,acc,bao_kem,s2o,OATTA-LLR,SEED_IV_s2,eegnet,0,15,-0.0015,-0.0056,0.0033,-0.0055,0.0035,0,0
+223,acc,bao_kem,s2o,OATTA-LLR,SEED_IV_s2,deepconvnet,0,15,0.0008,-0.0019,0.0035,-0.0018,0.0035,0,0
+224,acc,bao_kem,s2o,OATTA-LLR,SEED_IV_s2,shallowconvnet,0,15,0.0128,0.0075,0.0185,0.0078,0.019,+,+
+225,acc,bao_kem,s2o,OATTA-LLR,SEED_IV_s3,eegnet,0,15,0.0032,-0.0005,0.0087,-0.0,0.0112,0,0
+226,acc,bao_kem,s2o,OATTA-LLR,SEED_IV_s3,deepconvnet,0,15,0.0035,-0.0004,0.0077,-0.0003,0.0077,0,0
+227,acc,bao_kem,s2o,OATTA-LLR,SEED_IV_s3,shallowconvnet,0,15,0.0223,0.0138,0.0308,0.0146,0.0315,+,+
+228,bal,H1,order,BN-Adapt,SEED_s2,eegnet,1,15,0.1622,0.1372,0.1883,0.1368,0.188,+,+
+229,bal,H1,order,BN-Adapt,SEED_s2,deepconvnet,1,15,0.1265,0.1059,0.1486,0.1061,0.1494,+,+
+230,bal,H1,order,BN-Adapt,SEED_s2,shallowconvnet,1,15,0.1682,0.144,0.194,0.1451,0.1947,+,+
+231,bal,H1,order,BN-Adapt,SEED_s3,eegnet,1,15,0.178,0.1388,0.2133,0.1366,0.2107,+,+
+232,bal,H1,order,BN-Adapt,SEED_s3,deepconvnet,1,15,0.1457,0.1199,0.1711,0.1192,0.1686,+,+
+233,bal,H1,order,BN-Adapt,SEED_s3,shallowconvnet,1,15,0.2117,0.1584,0.2593,0.1563,0.258,+,+
+234,bal,H1,order,BN-Adapt,SEED_IV_s2,eegnet,1,15,0.0326,0.0217,0.0443,0.0216,0.0441,+,+
+235,bal,H1,order,BN-Adapt,SEED_IV_s2,deepconvnet,1,15,0.0643,0.0354,0.0953,0.0374,0.0985,+,+
+236,bal,H1,order,BN-Adapt,SEED_IV_s2,shallowconvnet,1,15,0.1008,0.0764,0.122,0.0729,0.1195,+,+
+237,bal,H1,order,BN-Adapt,SEED_IV_s3,eegnet,1,15,0.0587,0.0419,0.0747,0.0412,0.074,+,+
+238,bal,H1,order,BN-Adapt,SEED_IV_s3,deepconvnet,1,15,0.0614,0.0445,0.079,0.0461,0.0808,+,+
+239,bal,H1,order,BN-Adapt,SEED_IV_s3,shallowconvnet,1,15,0.1296,0.0958,0.1607,0.0948,0.1593,+,+
+240,bal,H2,xshuf,HMM co dinh,SEED_s2,eegnet,1,15,0.0521,0.0414,0.0649,0.0421,0.067,+,+
+241,bal,H2,xshuf,HMM co dinh,SEED_s2,deepconvnet,1,15,0.0527,0.0401,0.0646,0.0399,0.0644,+,+
+242,bal,H2,xshuf,HMM co dinh,SEED_s2,shallowconvnet,1,15,0.0621,0.0479,0.0755,0.0463,0.0743,+,+
+243,bal,H2,xshuf,HMM co dinh,SEED_s3,eegnet,1,15,0.0768,0.0633,0.0915,0.0636,0.0918,+,+
+244,bal,H2,xshuf,HMM co dinh,SEED_s3,deepconvnet,1,15,0.056,0.0456,0.0664,0.0457,0.0668,+,+
+245,bal,H2,xshuf,HMM co dinh,SEED_s3,shallowconvnet,1,15,0.0792,0.07,0.0885,0.0697,0.0883,+,+
+246,bal,H2,xshuf,HMM co dinh,SEED_IV_s2,eegnet,1,15,0.0364,0.0296,0.0432,0.0302,0.0438,+,+
+247,bal,H2,xshuf,HMM co dinh,SEED_IV_s2,deepconvnet,1,15,0.0674,0.0528,0.0841,0.0541,0.0858,+,+
+248,bal,H2,xshuf,HMM co dinh,SEED_IV_s2,shallowconvnet,1,15,0.0771,0.0628,0.0911,0.0618,0.0902,+,+
+249,bal,H2,xshuf,HMM co dinh,SEED_IV_s3,eegnet,1,15,0.0502,0.0358,0.0629,0.0357,0.0627,+,+
+250,bal,H2,xshuf,HMM co dinh,SEED_IV_s3,deepconvnet,1,15,0.0569,0.0381,0.0751,0.0393,0.0764,+,+
+251,bal,H2,xshuf,HMM co dinh,SEED_IV_s3,shallowconvnet,1,15,0.0841,0.058,0.1084,0.0588,0.1087,+,+
+252,bal,H2,xshuf,LDS,SEED_s2,eegnet,1,15,0.0816,0.0653,0.0994,0.0663,0.101,+,+
+253,bal,H2,xshuf,LDS,SEED_s2,deepconvnet,1,15,0.0763,0.0589,0.0943,0.0599,0.0958,+,+
+254,bal,H2,xshuf,LDS,SEED_s2,shallowconvnet,1,15,0.073,0.0544,0.0916,0.0547,0.0922,+,+
+255,bal,H2,xshuf,LDS,SEED_s3,eegnet,1,15,0.0941,0.0738,0.1143,0.0731,0.1134,+,+
+256,bal,H2,xshuf,LDS,SEED_s3,deepconvnet,1,15,0.0651,0.053,0.0784,0.0545,0.0812,+,+
+257,bal,H2,xshuf,LDS,SEED_s3,shallowconvnet,1,15,0.0987,0.0774,0.1215,0.0781,0.1224,+,+
+258,bal,H2,xshuf,LDS,SEED_IV_s2,eegnet,1,15,0.0372,0.0318,0.0427,0.0319,0.043,+,+
+259,bal,H2,xshuf,LDS,SEED_IV_s2,deepconvnet,1,15,0.078,0.0616,0.0975,0.0628,0.0993,+,+
+260,bal,H2,xshuf,LDS,SEED_IV_s2,shallowconvnet,1,15,0.0717,0.0564,0.0866,0.0567,0.0871,+,+
+261,bal,H2,xshuf,LDS,SEED_IV_s3,eegnet,1,15,0.0713,0.0512,0.0916,0.0525,0.093,+,+
+262,bal,H2,xshuf,LDS,SEED_IV_s3,deepconvnet,1,15,0.0778,0.0514,0.1063,0.0543,0.1091,+,+
+263,bal,H2,xshuf,LDS,SEED_IV_s3,shallowconvnet,1,15,0.099,0.068,0.1292,0.0706,0.1324,+,+
+264,bal,H2,xshuf,OATTA,SEED_s2,eegnet,1,15,0.0283,0.0212,0.0353,0.0218,0.0365,+,+
+265,bal,H2,xshuf,OATTA,SEED_s2,deepconvnet,1,15,0.0171,0.0111,0.0224,0.0108,0.0221,+,+
+266,bal,H2,xshuf,OATTA,SEED_s2,shallowconvnet,1,15,0.0421,0.0305,0.055,0.0317,0.0563,+,+
+267,bal,H2,xshuf,OATTA,SEED_s3,eegnet,1,15,0.0433,0.0349,0.0518,0.0349,0.0518,+,+
+268,bal,H2,xshuf,OATTA,SEED_s3,deepconvnet,1,15,0.0237,0.0166,0.0304,0.0167,0.0305,+,+
+269,bal,H2,xshuf,OATTA,SEED_s3,shallowconvnet,1,15,0.0512,0.0388,0.0648,0.0399,0.0663,+,+
+270,bal,H2,xshuf,OATTA,SEED_IV_s2,eegnet,1,15,0.0332,0.0276,0.0387,0.0276,0.0387,+,+
+271,bal,H2,xshuf,OATTA,SEED_IV_s2,deepconvnet,1,15,0.0431,0.0328,0.0542,0.0335,0.055,+,+
+272,bal,H2,xshuf,OATTA,SEED_IV_s2,shallowconvnet,1,15,0.0713,0.057,0.086,0.0573,0.0861,+,+
+273,bal,H2,xshuf,OATTA,SEED_IV_s3,eegnet,1,15,0.0312,0.0216,0.0403,0.0216,0.0403,+,+
+274,bal,H2,xshuf,OATTA,SEED_IV_s3,deepconvnet,1,15,0.0319,0.0193,0.045,0.02,0.0463,+,+
+275,bal,H2,xshuf,OATTA,SEED_IV_s3,shallowconvnet,1,15,0.0779,0.0522,0.1033,0.0532,0.1049,+,+
+276,bal,H3a,block2-16,OATTA-LLR,SEED_s2,eegnet,1,15,0.0039,0.0022,0.0058,0.0023,0.006,+,+
+277,bal,H3a,block2-16,OATTA-LLR,SEED_s2,deepconvnet,1,15,0.0019,-0.0001,0.0037,-0.0002,0.0036,0,0
+278,bal,H3a,block2-16,OATTA-LLR,SEED_s2,shallowconvnet,1,15,0.0096,0.0058,0.0135,0.0062,0.0139,+,+
+279,bal,H3a,block2-16,OATTA-LLR,SEED_s3,eegnet,1,15,0.006,0.004,0.0078,0.0039,0.0077,+,+
+280,bal,H3a,block2-16,OATTA-LLR,SEED_s3,deepconvnet,1,15,0.0038,0.002,0.0055,0.0019,0.0053,+,+
+281,bal,H3a,block2-16,OATTA-LLR,SEED_s3,shallowconvnet,1,15,0.009,0.0058,0.0123,0.0055,0.012,+,+
+282,bal,H3a,block2-16,OATTA-LLR,SEED_IV_s2,eegnet,1,15,0.0132,0.0098,0.0168,0.0098,0.0168,+,+
+283,bal,H3a,block2-16,OATTA-LLR,SEED_IV_s2,deepconvnet,1,15,0.0103,0.008,0.0126,0.0081,0.0126,+,+
+284,bal,H3a,block2-16,OATTA-LLR,SEED_IV_s2,shallowconvnet,1,15,0.03,0.0244,0.0367,0.0249,0.0374,+,+
+285,bal,H3a,block2-16,OATTA-LLR,SEED_IV_s3,eegnet,1,15,0.0104,0.0074,0.013,0.0072,0.0128,+,+
+286,bal,H3a,block2-16,OATTA-LLR,SEED_IV_s3,deepconvnet,1,15,0.0041,0.001,0.007,0.0012,0.0072,+,+
+287,bal,H3a,block2-16,OATTA-LLR,SEED_IV_s3,shallowconvnet,1,15,0.0322,0.0199,0.0449,0.0207,0.0463,+,+
+288,bal,H3b,trunc8,OATTA-LLR,SEED_s2,eegnet,1,15,0.029,0.0168,0.0412,0.0172,0.0417,+,+
+289,bal,H3b,trunc8,OATTA-LLR,SEED_s2,deepconvnet,1,15,0.0125,0.0017,0.0218,0.0019,0.0219,+,+
+290,bal,H3b,trunc8,OATTA-LLR,SEED_s2,shallowconvnet,1,15,0.0499,0.0368,0.0642,0.0381,0.0655,+,+
+291,bal,H3b,trunc8,OATTA-LLR,SEED_s3,eegnet,1,15,0.0343,0.0212,0.0489,0.0212,0.049,+,+
+292,bal,H3b,trunc8,OATTA-LLR,SEED_s3,deepconvnet,1,15,0.0162,0.0118,0.0202,0.0112,0.0199,+,+
+293,bal,H3b,trunc8,OATTA-LLR,SEED_s3,shallowconvnet,1,15,0.0477,0.0392,0.0566,0.0396,0.057,+,+
+294,bal,H3b,trunc8,OATTA-LLR,SEED_IV_s2,eegnet,1,15,0.0089,-0.0019,0.0186,-0.0025,0.0183,0,0
+295,bal,H3b,trunc8,OATTA-LLR,SEED_IV_s2,deepconvnet,1,15,0.0053,-0.0022,0.0115,-0.0038,0.0108,0,0
+296,bal,H3b,trunc8,OATTA-LLR,SEED_IV_s2,shallowconvnet,1,15,0.0284,0.0157,0.0415,0.0163,0.0426,+,+
+297,bal,H3b,trunc8,OATTA-LLR,SEED_IV_s3,eegnet,1,15,0.0061,-0.0053,0.0172,-0.0051,0.0172,0,0
+298,bal,H3b,trunc8,OATTA-LLR,SEED_IV_s3,deepconvnet,1,15,0.0102,0.0024,0.0186,0.0026,0.019,+,+
+299,bal,H3b,trunc8,OATTA-LLR,SEED_IV_s3,shallowconvnet,1,15,0.0224,0.0098,0.034,0.0099,0.0342,+,+
+300,bal,H4,prefix32,OATTA-LLR,SEED_s2,eegnet,-1,15,0.0121,-0.0083,0.0333,-0.0063,0.0346,0,0
+301,bal,H4,prefix32,OATTA-LLR,SEED_s2,deepconvnet,-1,15,0.0063,-0.0054,0.0183,-0.0042,0.0196,0,0
+302,bal,H4,prefix32,OATTA-LLR,SEED_s2,shallowconvnet,-1,15,-0.0167,-0.0471,0.015,-0.0504,0.0125,0,0
+303,bal,H4,prefix32,OATTA-LLR,SEED_s3,eegnet,-1,15,0.0383,0.0121,0.0658,0.0121,0.0654,+,+
+304,bal,H4,prefix32,OATTA-LLR,SEED_s3,deepconvnet,-1,15,0.0046,-0.0029,0.0121,-0.0037,0.0117,0,0
+305,bal,H4,prefix32,OATTA-LLR,SEED_s3,shallowconvnet,-1,15,-0.0058,-0.0292,0.0208,-0.0271,0.024,0,0
+306,bal,H4,prefix32,OATTA-LLR,SEED_IV_s2,eegnet,-1,15,-0.0804,-0.1171,-0.0446,-0.1179,-0.045,-,-
+307,bal,H4,prefix32,OATTA-LLR,SEED_IV_s2,deepconvnet,-1,15,-0.0358,-0.0654,-0.0096,-0.069,-0.0112,-,-
+308,bal,H4,prefix32,OATTA-LLR,SEED_IV_s2,shallowconvnet,-1,15,-0.0421,-0.1058,0.0104,-0.1136,0.0067,0,0
+309,bal,H4,prefix32,OATTA-LLR,SEED_IV_s3,eegnet,-1,15,-0.1454,-0.1996,-0.0958,-0.1992,-0.0954,-,-
+310,bal,H4,prefix32,OATTA-LLR,SEED_IV_s3,deepconvnet,-1,15,-0.0767,-0.1117,-0.0404,-0.1127,-0.0412,-,-
+311,bal,H4,prefix32,OATTA-LLR,SEED_IV_s3,shallowconvnet,-1,15,-0.0767,-0.1229,-0.0338,-0.1256,-0.035,-,-
+312,bal,bao_kem,order,OATTA-LLR,SEED_s2,eegnet,0,15,0.0002,-0.002,0.0025,-0.0018,0.0028,0,0
+313,bal,bao_kem,order,OATTA-LLR,SEED_s2,deepconvnet,0,15,0.0013,-0.0013,0.0042,-0.0011,0.0044,0,0
+314,bal,bao_kem,order,OATTA-LLR,SEED_s2,shallowconvnet,0,15,0.0009,-0.0026,0.0046,-0.0025,0.0047,0,0
+315,bal,bao_kem,order,OATTA-LLR,SEED_s3,eegnet,0,15,-0.0026,-0.0058,0.0002,-0.0059,0.0001,0,0
+316,bal,bao_kem,order,OATTA-LLR,SEED_s3,deepconvnet,0,15,0.0022,-0.0002,0.0044,-0.0001,0.0046,0,0
+317,bal,bao_kem,order,OATTA-LLR,SEED_s3,shallowconvnet,0,15,0.0002,-0.0032,0.0035,-0.0032,0.0034,0,0
+318,bal,bao_kem,order,OATTA-LLR,SEED_IV_s2,eegnet,0,15,-0.0076,-0.0126,-0.0027,-0.013,-0.0029,-,-
+319,bal,bao_kem,order,OATTA-LLR,SEED_IV_s2,deepconvnet,0,15,0.0011,-0.0033,0.0054,-0.0034,0.005,0,0
+320,bal,bao_kem,order,OATTA-LLR,SEED_IV_s2,shallowconvnet,0,15,0.002,-0.0024,0.0061,-0.0026,0.0059,0,0
+321,bal,bao_kem,order,OATTA-LLR,SEED_IV_s3,eegnet,0,15,-0.008,-0.015,-0.001,-0.0146,-0.0008,-,-
+322,bal,bao_kem,order,OATTA-LLR,SEED_IV_s3,deepconvnet,0,15,-0.0019,-0.004,0.0002,-0.0039,0.0003,0,0
+323,bal,bao_kem,order,OATTA-LLR,SEED_IV_s3,shallowconvnet,0,15,-0.0033,-0.0123,0.0045,-0.0135,0.0034,0,0
+324,bal,bao_kem,order,HMM co dinh,SEED_s2,eegnet,0,15,-0.0051,-0.0104,0.0004,-0.0103,0.0006,0,0
+325,bal,bao_kem,order,HMM co dinh,SEED_s2,deepconvnet,0,15,-0.0002,-0.0039,0.0036,-0.0039,0.0037,0,0
+326,bal,bao_kem,order,HMM co dinh,SEED_s2,shallowconvnet,0,15,0.0006,-0.0034,0.0048,-0.0033,0.005,0,0
+327,bal,bao_kem,order,HMM co dinh,SEED_s3,eegnet,0,15,-0.0102,-0.0164,-0.0038,-0.0163,-0.0036,-,-
+328,bal,bao_kem,order,HMM co dinh,SEED_s3,deepconvnet,0,15,-0.0014,-0.0041,0.0014,-0.0041,0.0014,0,0
+329,bal,bao_kem,order,HMM co dinh,SEED_s3,shallowconvnet,0,15,-0.0015,-0.0066,0.0035,-0.007,0.0029,0,0
+330,bal,bao_kem,order,HMM co dinh,SEED_IV_s2,eegnet,0,15,-0.0079,-0.0138,-0.0011,-0.0137,-0.0006,-,-
+331,bal,bao_kem,order,HMM co dinh,SEED_IV_s2,deepconvnet,0,15,-0.0017,-0.0065,0.0031,-0.0063,0.0032,0,0
+332,bal,bao_kem,order,HMM co dinh,SEED_IV_s2,shallowconvnet,0,15,-0.0032,-0.008,0.0016,-0.0081,0.0015,0,0
+333,bal,bao_kem,order,HMM co dinh,SEED_IV_s3,eegnet,0,15,-0.004,-0.0099,0.0025,-0.0097,0.003,0,0
+334,bal,bao_kem,order,HMM co dinh,SEED_IV_s3,deepconvnet,0,15,-0.0031,-0.0057,-0.0003,-0.0059,-0.0004,-,-
+335,bal,bao_kem,order,HMM co dinh,SEED_IV_s3,shallowconvnet,0,15,-0.0061,-0.0132,0.0002,-0.0147,-0.0006,0,-
+336,bal,bao_kem,order,LDS,SEED_s2,eegnet,0,15,-0.0032,-0.0104,0.0029,-0.0125,0.0021,0,0
+337,bal,bao_kem,order,LDS,SEED_s2,deepconvnet,0,15,0.0008,-0.0056,0.0067,-0.0062,0.0062,0,0
+338,bal,bao_kem,order,LDS,SEED_s2,shallowconvnet,0,15,0.0016,-0.0031,0.0066,-0.0028,0.0071,0,0
+339,bal,bao_kem,order,LDS,SEED_s3,eegnet,0,15,-0.0016,-0.0057,0.0024,-0.0065,0.0019,0,0
+340,bal,bao_kem,order,LDS,SEED_s3,deepconvnet,0,15,0.0007,-0.0023,0.0036,-0.0027,0.0033,0,0
+341,bal,bao_kem,order,LDS,SEED_s3,shallowconvnet,0,15,0.0057,0.0015,0.0098,0.0013,0.0095,+,+
+342,bal,bao_kem,order,LDS,SEED_IV_s2,eegnet,0,15,-0.0069,-0.0149,0.0016,-0.0142,0.003,0,0
+343,bal,bao_kem,order,LDS,SEED_IV_s2,deepconvnet,0,15,0.0037,-0.0019,0.0109,-0.0012,0.0124,0,0
+344,bal,bao_kem,order,LDS,SEED_IV_s2,shallowconvnet,0,15,-0.0006,-0.0062,0.0051,-0.0068,0.0047,0,0
+345,bal,bao_kem,order,LDS,SEED_IV_s3,eegnet,0,15,0.0008,-0.0137,0.0144,-0.0135,0.0146,0,0
+346,bal,bao_kem,order,LDS,SEED_IV_s3,deepconvnet,0,15,0.0016,-0.0065,0.0106,-0.0065,0.0106,0,0
+347,bal,bao_kem,order,LDS,SEED_IV_s3,shallowconvnet,0,15,0.0019,-0.0089,0.0117,-0.0098,0.011,0,0
+348,bal,bao_kem,order,CumBN,SEED_s2,eegnet,0,15,0.0176,0.0093,0.0257,0.009,0.0252,+,+
+349,bal,bao_kem,order,CumBN,SEED_s2,deepconvnet,0,15,0.0066,-0.0002,0.0134,-0.0,0.0135,0,0
+350,bal,bao_kem,order,CumBN,SEED_s2,shallowconvnet,0,15,0.0154,0.0059,0.025,0.006,0.025,+,+
+351,bal,bao_kem,order,CumBN,SEED_s3,eegnet,0,15,0.0245,0.0151,0.0334,0.0154,0.0337,+,+
+352,bal,bao_kem,order,CumBN,SEED_s3,deepconvnet,0,15,0.0109,0.0051,0.0166,0.0052,0.017,+,+
+353,bal,bao_kem,order,CumBN,SEED_s3,shallowconvnet,0,15,0.0279,0.0159,0.0408,0.0161,0.041,+,+
+354,bal,bao_kem,order,CumBN,SEED_IV_s2,eegnet,0,15,0.0103,0.0053,0.0154,0.0051,0.0152,+,+
+355,bal,bao_kem,order,CumBN,SEED_IV_s2,deepconvnet,0,15,0.0187,0.0096,0.0272,0.0098,0.0275,+,+
+356,bal,bao_kem,order,CumBN,SEED_IV_s2,shallowconvnet,0,15,0.036,0.0224,0.0481,0.0213,0.0472,+,+
+357,bal,bao_kem,order,CumBN,SEED_IV_s3,eegnet,0,15,0.0163,0.0108,0.0218,0.0106,0.0215,+,+
+358,bal,bao_kem,order,CumBN,SEED_IV_s3,deepconvnet,0,15,0.0131,0.0076,0.0185,0.0079,0.0187,+,+
+359,bal,bao_kem,order,CumBN,SEED_IV_s3,shallowconvnet,0,15,0.0315,0.0182,0.0443,0.0186,0.0445,+,+
+360,bal,bao_kem,xshuf,CumBN,SEED_s2,eegnet,0,15,-0.0039,-0.0063,-0.0016,-0.0066,-0.0018,-,-
+361,bal,bao_kem,xshuf,CumBN,SEED_s2,deepconvnet,0,15,-0.0014,-0.0027,-0.0001,-0.0027,-0.0001,-,-
+362,bal,bao_kem,xshuf,CumBN,SEED_s2,shallowconvnet,0,15,-0.0114,-0.0157,-0.0073,-0.0164,-0.0076,-,-
+363,bal,bao_kem,xshuf,CumBN,SEED_s3,eegnet,0,15,-0.0037,-0.0057,-0.0019,-0.006,-0.0021,-,-
+364,bal,bao_kem,xshuf,CumBN,SEED_s3,deepconvnet,0,15,-0.0036,-0.0052,-0.0021,-0.0052,-0.0021,-,-
+365,bal,bao_kem,xshuf,CumBN,SEED_s3,shallowconvnet,0,15,-0.0126,-0.0189,-0.0073,-0.0203,-0.0078,-,-
+366,bal,bao_kem,xshuf,CumBN,SEED_IV_s2,eegnet,0,15,-0.0061,-0.0085,-0.004,-0.0086,-0.0041,-,-
+367,bal,bao_kem,xshuf,CumBN,SEED_IV_s2,deepconvnet,0,15,-0.0011,-0.0021,0.0,-0.002,0.0001,0,0
+368,bal,bao_kem,xshuf,CumBN,SEED_IV_s2,shallowconvnet,0,15,-0.025,-0.0343,-0.0165,-0.0351,-0.017,-,-
+369,bal,bao_kem,xshuf,CumBN,SEED_IV_s3,eegnet,0,15,-0.0057,-0.0081,-0.0032,-0.0078,-0.0029,-,-
+370,bal,bao_kem,xshuf,CumBN,SEED_IV_s3,deepconvnet,0,15,-0.0055,-0.0079,-0.0033,-0.0084,-0.0037,-,-
+371,bal,bao_kem,xshuf,CumBN,SEED_IV_s3,shallowconvnet,0,15,-0.0147,-0.0216,-0.0094,-0.0249,-0.0105,-,-
+372,bal,bao_kem,xshuf,OATTA-LLR,SEED_s2,eegnet,0,15,-0.0003,-0.0023,0.0018,-0.0023,0.0018,0,0
+373,bal,bao_kem,xshuf,OATTA-LLR,SEED_s2,deepconvnet,0,15,0.0007,-0.0005,0.0021,-0.0004,0.0022,0,0
+374,bal,bao_kem,xshuf,OATTA-LLR,SEED_s2,shallowconvnet,0,15,0.0043,-0.0003,0.0097,-0.0001,0.0101,0,0
+375,bal,bao_kem,xshuf,OATTA-LLR,SEED_s3,eegnet,0,15,0.0012,-0.0008,0.003,-0.0011,0.0027,0,0
+376,bal,bao_kem,xshuf,OATTA-LLR,SEED_s3,deepconvnet,0,15,-0.0009,-0.0023,0.0004,-0.0024,0.0004,0,0
+377,bal,bao_kem,xshuf,OATTA-LLR,SEED_s3,shallowconvnet,0,15,-0.0011,-0.0057,0.0034,-0.0053,0.0039,0,0
+378,bal,bao_kem,xshuf,OATTA-LLR,SEED_IV_s2,eegnet,0,15,0.0154,0.0113,0.0193,0.0109,0.019,+,+
+379,bal,bao_kem,xshuf,OATTA-LLR,SEED_IV_s2,deepconvnet,0,15,0.0064,0.0032,0.0098,0.0033,0.01,+,+
+380,bal,bao_kem,xshuf,OATTA-LLR,SEED_IV_s2,shallowconvnet,0,15,0.0329,0.024,0.0426,0.0245,0.044,+,+
+381,bal,bao_kem,xshuf,OATTA-LLR,SEED_IV_s3,eegnet,0,15,0.0131,0.0074,0.0189,0.0075,0.0189,+,+
+382,bal,bao_kem,xshuf,OATTA-LLR,SEED_IV_s3,deepconvnet,0,15,0.0036,0.0003,0.0078,0.0008,0.009,+,+
+383,bal,bao_kem,xshuf,OATTA-LLR,SEED_IV_s3,shallowconvnet,0,15,0.0444,0.0251,0.0652,0.0271,0.0672,+,+
+384,bal,bao_kem,block1,OATTA-LLR,SEED_s2,eegnet,0,15,0.0021,0.0006,0.0035,0.0005,0.0034,+,+
+385,bal,bao_kem,block1,OATTA-LLR,SEED_s2,deepconvnet,0,15,-0.0008,-0.0026,0.0008,-0.0029,0.0007,0,0
+386,bal,bao_kem,block1,OATTA-LLR,SEED_s2,shallowconvnet,0,15,0.0034,-0.0027,0.0095,-0.0028,0.0092,0,0
+387,bal,bao_kem,block1,OATTA-LLR,SEED_s3,eegnet,0,15,0.0013,-0.0009,0.0035,-0.001,0.0035,0,0
+388,bal,bao_kem,block1,OATTA-LLR,SEED_s3,deepconvnet,0,15,-0.0007,-0.002,0.0006,-0.0019,0.0008,0,0
+389,bal,bao_kem,block1,OATTA-LLR,SEED_s3,shallowconvnet,0,15,0.0002,-0.0035,0.0036,-0.0034,0.0037,0,0
+390,bal,bao_kem,block1,OATTA-LLR,SEED_IV_s2,eegnet,0,15,0.0179,0.0134,0.0227,0.0135,0.0229,+,+
+391,bal,bao_kem,block1,OATTA-LLR,SEED_IV_s2,deepconvnet,0,15,0.0066,0.003,0.0104,0.0035,0.0111,+,+
+392,bal,bao_kem,block1,OATTA-LLR,SEED_IV_s2,shallowconvnet,0,15,0.0341,0.0268,0.0417,0.0272,0.0423,+,+
+393,bal,bao_kem,block1,OATTA-LLR,SEED_IV_s3,eegnet,0,15,0.0161,0.0093,0.0236,0.0092,0.0234,+,+
+394,bal,bao_kem,block1,OATTA-LLR,SEED_IV_s3,deepconvnet,0,15,0.0028,-0.0001,0.0058,0.0003,0.0062,0,+
+395,bal,bao_kem,block1,OATTA-LLR,SEED_IV_s3,shallowconvnet,0,15,0.0421,0.024,0.0614,0.0256,0.0644,+,+
+396,bal,bao_kem,block64,OATTA-LLR,SEED_s2,eegnet,0,15,-0.0015,-0.0062,0.0034,-0.0059,0.0041,0,0
+397,bal,bao_kem,block64,OATTA-LLR,SEED_s2,deepconvnet,0,15,0.0042,0.0021,0.0065,0.002,0.0064,+,+
+398,bal,bao_kem,block64,OATTA-LLR,SEED_s2,shallowconvnet,0,15,0.0041,-0.0001,0.0086,-0.0001,0.0087,0,0
+399,bal,bao_kem,block64,OATTA-LLR,SEED_s3,eegnet,0,15,-0.0044,-0.0084,-0.0003,-0.0085,-0.0004,-,-
+400,bal,bao_kem,block64,OATTA-LLR,SEED_s3,deepconvnet,0,15,0.0038,0.0003,0.0075,0.0002,0.0075,+,+
+401,bal,bao_kem,block64,OATTA-LLR,SEED_s3,shallowconvnet,0,15,-0.0005,-0.0037,0.0033,-0.0033,0.004,0,0
+402,bal,bao_kem,block64,OATTA-LLR,SEED_IV_s2,eegnet,0,15,0.0027,-0.0034,0.0085,-0.0047,0.0079,0,0
+403,bal,bao_kem,block64,OATTA-LLR,SEED_IV_s2,deepconvnet,0,15,0.002,-0.0011,0.0055,-0.0009,0.0058,0,0
+404,bal,bao_kem,block64,OATTA-LLR,SEED_IV_s2,shallowconvnet,0,15,0.0032,-0.0026,0.0092,-0.0028,0.0091,0,0
+405,bal,bao_kem,block64,OATTA-LLR,SEED_IV_s3,eegnet,0,15,0.012,0.0039,0.0204,0.0042,0.0206,+,+
+406,bal,bao_kem,block64,OATTA-LLR,SEED_IV_s3,deepconvnet,0,15,0.006,0.0016,0.0103,0.0018,0.0105,+,+
+407,bal,bao_kem,block64,OATTA-LLR,SEED_IV_s3,shallowconvnet,0,15,0.006,0.001,0.0115,0.0016,0.0119,+,+
+408,bal,bao_kem,trunc4,OATTA-LLR,SEED_s2,eegnet,0,15,0.0196,0.0082,0.0309,0.0078,0.0305,+,+
+409,bal,bao_kem,trunc4,OATTA-LLR,SEED_s2,deepconvnet,0,15,-0.0002,-0.0087,0.0073,-0.0104,0.0062,0,0
+410,bal,bao_kem,trunc4,OATTA-LLR,SEED_s2,shallowconvnet,0,15,0.0189,0.0044,0.0333,0.0051,0.034,+,+
+411,bal,bao_kem,trunc4,OATTA-LLR,SEED_s3,eegnet,0,15,0.0196,0.0042,0.0356,0.0049,0.0367,+,+
+412,bal,bao_kem,trunc4,OATTA-LLR,SEED_s3,deepconvnet,0,15,0.0122,-0.0004,0.0244,-0.0006,0.024,0,0
+413,bal,bao_kem,trunc4,OATTA-LLR,SEED_s3,shallowconvnet,0,15,0.0158,0.0044,0.0271,0.0044,0.0271,+,+
+414,bal,bao_kem,trunc4,OATTA-LLR,SEED_IV_s2,eegnet,0,15,0.0065,-0.0033,0.016,-0.0036,0.0157,0,0
+415,bal,bao_kem,trunc4,OATTA-LLR,SEED_IV_s2,deepconvnet,0,15,0.0162,0.006,0.0274,0.0062,0.0278,+,+
+416,bal,bao_kem,trunc4,OATTA-LLR,SEED_IV_s2,shallowconvnet,0,15,0.0265,0.0124,0.0406,0.0125,0.0408,+,+
+417,bal,bao_kem,trunc4,OATTA-LLR,SEED_IV_s3,eegnet,0,15,0.026,0.0176,0.0332,0.0171,0.0328,+,+
+418,bal,bao_kem,trunc4,OATTA-LLR,SEED_IV_s3,deepconvnet,0,15,0.0089,-0.0028,0.0222,-0.001,0.0245,0,0
+419,bal,bao_kem,trunc4,OATTA-LLR,SEED_IV_s3,shallowconvnet,0,15,0.046,0.0275,0.0669,0.0306,0.0728,+,+
+420,bal,bao_kem,trunc16,OATTA-LLR,SEED_s2,eegnet,0,15,0.0051,-0.0066,0.0152,-0.0074,0.0147,0,0
+421,bal,bao_kem,trunc16,OATTA-LLR,SEED_s2,deepconvnet,0,15,0.0048,-0.0015,0.0108,-0.0013,0.011,0,0
+422,bal,bao_kem,trunc16,OATTA-LLR,SEED_s2,shallowconvnet,0,15,0.0187,0.0099,0.0284,0.0109,0.0295,+,+
+423,bal,bao_kem,trunc16,OATTA-LLR,SEED_s3,eegnet,0,15,0.0111,0.0005,0.0209,-0.0002,0.0203,+,0
+424,bal,bao_kem,trunc16,OATTA-LLR,SEED_s3,deepconvnet,0,15,0.0061,0.0016,0.0103,0.0009,0.0098,+,+
+425,bal,bao_kem,trunc16,OATTA-LLR,SEED_s3,shallowconvnet,0,15,0.0244,0.0154,0.0343,0.0159,0.0358,+,+
+426,bal,bao_kem,trunc16,OATTA-LLR,SEED_IV_s2,eegnet,0,15,0.0028,-0.0069,0.0129,-0.0068,0.013,0,0
+427,bal,bao_kem,trunc16,OATTA-LLR,SEED_IV_s2,deepconvnet,0,15,0.0078,0.0019,0.0135,0.0015,0.0133,+,+
+428,bal,bao_kem,trunc16,OATTA-LLR,SEED_IV_s2,shallowconvnet,0,15,0.0259,0.0194,0.0323,0.0194,0.0323,+,+
+429,bal,bao_kem,trunc16,OATTA-LLR,SEED_IV_s3,eegnet,0,15,-0.0015,-0.0092,0.0053,-0.0101,0.0049,0,0
+430,bal,bao_kem,trunc16,OATTA-LLR,SEED_IV_s3,deepconvnet,0,15,0.0014,-0.0031,0.0056,-0.0038,0.0051,0,0
+431,bal,bao_kem,trunc16,OATTA-LLR,SEED_IV_s3,shallowconvnet,0,15,0.0096,0.0,0.0179,-0.0007,0.0173,+,0
+432,bal,bao_kem,o2s,OATTA-LLR,SEED_s2,eegnet,0,15,-0.0088,-0.0158,-0.002,-0.016,-0.0024,-,-
+433,bal,bao_kem,o2s,OATTA-LLR,SEED_s2,deepconvnet,0,15,-0.0049,-0.0099,-0.0008,-0.0107,-0.0012,-,-
+434,bal,bao_kem,o2s,OATTA-LLR,SEED_s2,shallowconvnet,0,15,-0.0123,-0.0186,-0.0045,-0.018,-0.0036,-,-
+435,bal,bao_kem,o2s,OATTA-LLR,SEED_s3,eegnet,0,15,-0.0172,-0.0251,-0.0095,-0.0251,-0.0096,-,-
+436,bal,bao_kem,o2s,OATTA-LLR,SEED_s3,deepconvnet,0,15,-0.0119,-0.0186,-0.0059,-0.0199,-0.0067,-,-
+437,bal,bao_kem,o2s,OATTA-LLR,SEED_s3,shallowconvnet,0,15,-0.0211,-0.0299,-0.0127,-0.0298,-0.0125,-,-
+438,bal,bao_kem,o2s,OATTA-LLR,SEED_IV_s2,eegnet,0,15,-0.0021,-0.0066,0.0031,-0.0063,0.0041,0,0
+439,bal,bao_kem,o2s,OATTA-LLR,SEED_IV_s2,deepconvnet,0,15,-0.0034,-0.0089,0.0017,-0.009,0.0016,0,0
+440,bal,bao_kem,o2s,OATTA-LLR,SEED_IV_s2,shallowconvnet,0,15,0.0058,-0.0018,0.0124,-0.0021,0.0122,0,0
+441,bal,bao_kem,o2s,OATTA-LLR,SEED_IV_s3,eegnet,0,15,-0.0067,-0.0132,-0.0011,-0.0134,-0.0012,-,-
+442,bal,bao_kem,o2s,OATTA-LLR,SEED_IV_s3,deepconvnet,0,15,-0.0056,-0.0104,-0.0005,-0.0104,-0.0005,-,-
+443,bal,bao_kem,o2s,OATTA-LLR,SEED_IV_s3,shallowconvnet,0,15,-0.0013,-0.0097,0.0061,-0.0093,0.0063,0,0
+444,bal,bao_kem,s2o,OATTA-LLR,SEED_s2,eegnet,0,15,0.0014,-0.0025,0.0052,-0.0024,0.0053,0,0
+445,bal,bao_kem,s2o,OATTA-LLR,SEED_s2,deepconvnet,0,15,0.0033,0.0009,0.0056,0.001,0.0058,+,+
+446,bal,bao_kem,s2o,OATTA-LLR,SEED_s2,shallowconvnet,0,15,0.0031,-0.0006,0.0069,-0.0006,0.0069,0,0
+447,bal,bao_kem,s2o,OATTA-LLR,SEED_s3,eegnet,0,15,0.0003,-0.0035,0.0042,-0.0037,0.004,0,0
+448,bal,bao_kem,s2o,OATTA-LLR,SEED_s3,deepconvnet,0,15,0.0016,-0.0002,0.0033,-0.0005,0.0032,0,0
+449,bal,bao_kem,s2o,OATTA-LLR,SEED_s3,shallowconvnet,0,15,0.0014,-0.0021,0.0053,-0.0015,0.0063,0,0
+450,bal,bao_kem,s2o,OATTA-LLR,SEED_IV_s2,eegnet,0,15,0.0063,0.0032,0.01,0.0031,0.0099,+,+
+451,bal,bao_kem,s2o,OATTA-LLR,SEED_IV_s2,deepconvnet,0,15,0.0042,0.0024,0.0061,0.0025,0.0063,+,+
+452,bal,bao_kem,s2o,OATTA-LLR,SEED_IV_s2,shallowconvnet,0,15,0.0201,0.0131,0.0272,0.0136,0.0279,+,+
+453,bal,bao_kem,s2o,OATTA-LLR,SEED_IV_s3,eegnet,0,15,0.005,0.0013,0.0102,0.0019,0.0122,+,+
+454,bal,bao_kem,s2o,OATTA-LLR,SEED_IV_s3,deepconvnet,0,15,0.0036,-0.0,0.0074,-0.0,0.0074,0,0
+455,bal,bao_kem,s2o,OATTA-LLR,SEED_IV_s3,shallowconvnet,0,15,0.0256,0.016,0.0352,0.0166,0.0358,+,+

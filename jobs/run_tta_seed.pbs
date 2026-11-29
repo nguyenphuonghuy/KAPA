@@ -1,0 +1,34 @@
+#!/bin/bash
+# E4: TTA tren SEED 3 lop, LOSO 15 nguoi. Mot job = 1 backbone x 1 seed.
+# Ghi checkpoint va ket qua vao $E4_OUT (mac dinh checkpoints/seed trong du an, la SEED_E4_ROOT cua cac script dump).
+# Tham so (qsub -v): [E4_DATASET=SEED|SEED_IV, mac dinh SEED] E4_MODEL=eegnet|deepconvnet|shallowconvnet  E4_SEED=2025..2029
+#                    [E4_SESSION=1] [E4_TEST=1 -> 2 fold, 3 epoch] [E4_OUT=<du an>/checkpoints/seed]
+#PBS -q sharedgpu
+#PBS -l select=1:ncpus=4:mem=16gb:gpu_slots=1
+#PBS -l walltime=08:00:00
+#PBS -N tta_seed
+#PBS -j oe
+
+set -uo pipefail
+umask 027
+export CUDA_MPS_PIPE_DIRECTORY=/dev/null
+export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+export NCPUS="${NCPUS:-4}" OMP_NUM_THREADS="${NCPUS:-4}"
+CODE=${KAPA_ROOT:-$PBS_O_WORKDIR}
+PY=python
+MODEL="${E4_MODEL:?can E4_MODEL}"; SEED="${E4_SEED:?can E4_SEED}"
+SESSION="${E4_SESSION:-1}"; TEST="${E4_TEST:-0}"; DS="${E4_DATASET:-SEED}"
+OUT="${E4_OUT:-$CODE/checkpoints/seed}"
+mkdir -p "$OUT/logs"
+SUF=""; FLAG=""; [ "$TEST" = "1" ] && { SUF="_test"; FLAG="--test"; }
+JOB_TAG="${PBS_JOBID:-manual_$(date +%Y%m%d_%H%M%S)}"
+exec >"$OUT/logs/tta_${DS}_s${SESSION}_${MODEL}_seed${SEED}${SUF}_${JOB_TAG}.log" 2>&1
+echo "===== E4 $DS: user=$USER model=$MODEL seed=$SEED session=$SESSION test=$TEST ====="
+echo "Start: $(date)"; echo "Host: $(hostname)"; nvidia-smi -L
+cd "$OUT" || exit 1   # eegain ghi log.log vao cwd -> chay tu thu muc output cua tai khoan
+"$PY" "$CODE/scripts/run_tta_seed.py" --dataset "$DS" --model "$MODEL" --seed "$SEED" --session "$SESSION" \
+    --out_dir "$OUT" --device cuda $FLAG
+STATUS=$?
+echo "Finish: $(date)"
+echo "Exit status: $STATUS"
+exit "$STATUS"

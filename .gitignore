@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+data/
+dumps/
+checkpoints/
+logs/
+external/
+*.npz
+*.pt
+*.o[0-9]*
+*.e[0-9]*

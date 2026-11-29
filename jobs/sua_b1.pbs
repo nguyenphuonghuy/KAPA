@@ -1,0 +1,15 @@
+#!/bin/bash
+# Bo sung B1 (2026-11-28): scripts/analysis/sua_b1_components.py. Chi doc CSV (numpy/scipy), khong GPU.
+#   qsub -v PROBE_DIRS=<d1>+<d2>..,OUT_DIR=<ket qua> jobs/sua_b1.pbs
+#PBS -q sharedgpu
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=01:00:00
+#PBS -N sua_b1
+#PBS -j oe
+set -uo pipefail
+: "${PROBE_DIRS:?}" "${OUT_DIR:?}"
+export PROBE_DIRS="${PROBE_DIRS//+/:}" OUT_DIR PYTHONUNBUFFERED=1 OMP_NUM_THREADS="${NCPUS:-2}" OPENBLAS_NUM_THREADS="${NCPUS:-2}" MKL_NUM_THREADS="${NCPUS:-2}"
+mkdir -p "$OUT_DIR"; cd "${KAPA_ROOT:-$PBS_O_WORKDIR}" || exit 1
+exec > "$OUT_DIR/sua_b1_${PBS_JOBID:-manual}.log" 2>&1
+python scripts/analysis/sua_b1_components.py
+echo "Exit status: $?"

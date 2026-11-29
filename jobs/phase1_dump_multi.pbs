@@ -1,0 +1,35 @@
+#!/bin/bash
+# Pha 1 (r2, 2026-11-18): dump xac suat/dac trung theo cua so cho nhieu cau hinh, chay tuan tu.
+# SESSION (2026-11-20, E6): phien SEED/SEED_IV cho moi spec trong job (mac dinh 1). Vd qsub -v SESSION=2,SPECS=...
+# SPECS: danh sach "DATASET:NHAN:BACKBONE:SEED" ngan cach bang '+' (khong dung ',' vi qsub -v tach bang dau phay).
+#   NHAN: V|A cho DREAMER/AMIGOS, '-' cho SEED/SEED_IV.  Vd:
+#   qsub -v SPECS="SEED_IV:-:eegnet:2025+SEED_IV:-:deepconvnet:2025" jobs/phase1_dump_multi.pbs
+#   Thu nhanh: them MAX_FOLDS=1 va PHASE1_OUT=<thu muc smoke>.
+# Output: $PHASE1_OUT (mac dinh $CODE/results/phase1_dump_r2) -- trong project/mirror de mirror_pull keo ve.
+# Mot cau hinh loi khong dung cac cau hinh sau; exit != 0 neu co cau hinh loi.
+#PBS -q sharedgpu
+#PBS -l select=1:ncpus=4:mem=24gb:gpu_slots=1
+#PBS -l walltime=04:00:00
+#PBS -N phase1_multi
+#PBS -j oe
+set -uo pipefail
+umask 027
+export CUDA_MPS_PIPE_DIRECTORY=/dev/null PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+export NCPUS="${NCPUS:-4}" OMP_NUM_THREADS="${NCPUS:-4}"
+CODE="${KAPA_ROOT:-$PBS_O_WORKDIR}"
+PY=python
+OUT="${PHASE1_OUT:-$CODE/results/phase1_dump_r2}"; mkdir -p "$OUT/logs"; cd "$OUT" || exit 1
+exec >"$OUT/logs/phase1_multi_${PBS_JOBID:-manual}.log" 2>&1
+: "${SPECS:?thieu SPECS}"
+export MAX_FOLDS="${MAX_FOLDS:-0}" OUT_DIR="$OUT"
+echo "Start: $(date) Host: $(hostname) CODE=$CODE MAX_FOLDS=$MAX_FOLDS SESSION=${SESSION:-1} SPECS=$SPECS"
+STATUS=0
+IFS='+' read -ra LIST <<< "$SPECS"
+for spec in "${LIST[@]}"; do
+  IFS=':' read -r ds lt bb sd <<< "$spec"
+  if [ -z "$ds" ] || [ -z "$lt" ] || [ -z "$bb" ] || [ -z "$sd" ]; then echo "FAIL spec sai: $spec"; STATUS=2; continue; fi
+  echo "########## $ds $lt $bb $sd $(date)"
+  DATASET="$ds" LABEL_TYPE="${lt/-/V}" SESSION="${SESSION:-1}" BACKBONE="$bb" SEED="$sd" \
+    "$PY" "$CODE/scripts/phase1_dump_stream.py" || { STATUS=1; echo "FAIL $spec"; }
+done
+echo "Finish: $(date)"; echo "Exit status: $STATUS"; exit "$STATUS"

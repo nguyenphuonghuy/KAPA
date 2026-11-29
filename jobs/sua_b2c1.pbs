@@ -1,0 +1,32 @@
+#!/bin/bash
+# Bo sung (2026-11-28, B2, C1): scripts/analysis/sua_b2_c1.py
+# tren moi dump SEED/SEED-IV cua DUMP_ROOT, song song. Khong huan luyen, khong chon lai sieu tham so.
+#   qsub -v DUMP_ROOT=<dump>,REAL_ROOT=<real_dump>,HP_DIRS=<d1>+<d2>..,OUT_ROOT=<ket qua>[,PATTERN=SEED*] jobs/sua_b2c1.pbs
+#PBS -q sharedgpu
+#PBS -l select=1:ncpus=8:mem=16gb:gpu_slots=1
+#PBS -l walltime=03:00:00
+#PBS -N sua_b2c1
+#PBS -j oe
+set -uo pipefail
+umask 027
+export CUDA_MPS_PIPE_DIRECTORY=/dev/null PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+CODE="${KAPA_ROOT:-$PBS_O_WORKDIR}"
+PY=python
+: "${DUMP_ROOT:?}" "${REAL_ROOT:?}" "${HP_DIRS:?}" "${OUT_ROOT:?}"
+PATTERN="${PATTERN:-SEED*_seed20*}"
+OUT_ROOT=$(realpath -m "$OUT_ROOT"); DUMP_ROOT=$(realpath "$DUMP_ROOT"); REAL_ROOT=$(realpath "$REAL_ROOT")
+mkdir -p "$OUT_ROOT"
+if ls "$OUT_ROOT"/* >/dev/null 2>&1; then echo "OUT_ROOT khong rong, dung" >&2; exit 3; fi
+cd "$CODE" || exit 1
+exec >"$OUT_ROOT/sua_b2c1_${PBS_JOBID:-manual}.log" 2>&1
+NP="${NCPUS:-8}"
+echo "Start: $(date) Host: $(hostname) NP=$NP CODE=$CODE HP_DIRS=$HP_DIRS"
+export PY OUT_ROOT REAL_ROOT HP_DIRS
+ls -d "$DUMP_ROOT"/$PATTERN | sort -r | xargs -P "$NP" -I{} bash -c '
+  n=$(basename "{}"); t0=$(date +%s)
+  DUMP_DIR="{}" REAL_DIR="$REAL_ROOT" OUT_CSV="$OUT_ROOT/${n}_b2c1.csv" nice "$PY" scripts/analysis/sua_b2_c1.py \
+    > "$OUT_ROOT/${n}.log" 2>&1 && echo "OK $n $(( $(date +%s) - t0 ))s" || echo "FAIL $n"'
+N_ALL=0; N_OK=0
+for d in "$DUMP_ROOT"/$PATTERN; do N_ALL=$((N_ALL+1)); n=$(basename "$d"); [ -s "$OUT_ROOT/${n}_b2c1.csv" ] && grep -q SUCCESS "$OUT_ROOT/${n}.log" && N_OK=$((N_OK+1)); done
+echo "B2C1: $N_OK/$N_ALL"; S=0; { [ "$N_ALL" -gt 0 ] && [ "$N_OK" -eq "$N_ALL" ]; } || S=1
+echo "Finish: $(date)"; echo "Exit status: $S"; exit $S

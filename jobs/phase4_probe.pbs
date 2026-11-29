@@ -1,0 +1,47 @@
+#!/bin/bash
+# Pha 4 (tham do): scripts/analysis/phase4_probe.py tren moi dump, song song. GRID=1 de do nhay sieu tham so.
+#   qsub -v DUMP_ROOT=<dump>,HP_DIRS=<dir1>+<dir2>,OUT_ROOT=<ket qua> jobs/phase4_probe.pbs
+# Kem kiem hoi quy: chay lai phase1_filters.py (FILTERS=none,lds; INPUTS=no_tta) tren REGRESS_DUMP
+# va so voi file cu trong REGRESS_REF (xac nhan tach module temporal_filters.py khong doi ket qua).
+#PBS -q sharedgpu
+#PBS -l select=1:ncpus=8:mem=16gb:gpu_slots=1
+#PBS -l walltime=02:00:00
+#PBS -N phase4_probe
+#PBS -j oe
+set -uo pipefail
+umask 027
+export CUDA_MPS_PIPE_DIRECTORY=/dev/null PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+CODE="${KAPA_ROOT:-$PBS_O_WORKDIR}"
+PY=python
+: "${DUMP_ROOT:?}" "${OUT_ROOT:?}" "${HP_DIRS:?}"
+HP_DIRS="${HP_DIRS//+/:}"
+mkdir -p "$OUT_ROOT"
+if ls "$OUT_ROOT"/*.csv "$OUT_ROOT"/*.log >/dev/null 2>&1; then echo "OUT_ROOT da co csv/log cu, dung" >&2; exit 3; fi
+ls -d "$DUMP_ROOT"/*_seed20* >/dev/null 2>&1 || { echo "DUMP_ROOT khong co dump" >&2; exit 4; }
+cd "$CODE" || exit 1
+exec >"$OUT_ROOT/phase4_probe_${PBS_JOBID:-manual}.log" 2>&1
+NP="${NCPUS:-8}"
+echo "Start: $(date) Host: $(hostname) NP=$NP HP_DIRS=$HP_DIRS"
+export PY OUT_ROOT HP_DIRS
+ls -d "$DUMP_ROOT"/*_seed20* | sort -r | xargs -P "$NP" -I{} bash -c '
+  n=$(basename "{}"); t0=$(date +%s)
+  DUMP_DIR="{}" OUT_CSV="$OUT_ROOT/${n}_probe.csv" nice "$PY" scripts/analysis/phase4_probe.py \
+    > "$OUT_ROOT/${n}_probe.log" 2>&1 && echo "OK $n $(( $(date +%s) - t0 ))s" || echo "FAIL $n"'
+N_OK=$(grep -l SUCCESS "$OUT_ROOT"/*_probe.log | wc -l); N_ALL=$(ls -d "$DUMP_ROOT"/*_seed20* | wc -l)
+echo "Mismatch: $N_OK/$N_ALL"
+S=0; { [ "$N_ALL" -gt 0 ] && [ "$N_OK" -eq "$N_ALL" ]; } || S=1
+if [ -n "${REGRESS_DUMP:-}" ]; then
+  R="$OUT_ROOT/regress"; mkdir -p "$R"; n=$(basename "$REGRESS_DUMP")
+  FILTERS=none,lds INPUTS=no_tta DUMP_DIR="$REGRESS_DUMP" OUT_CSV="$R/${n}_filters.csv" \
+    "$PY" scripts/analysis/phase1_filters.py > "$R/${n}.log" 2>&1 || S=1
+  "$PY" - "$R/${n}_filters.csv" "$REGRESS_REF/${n}_filters.csv" <<'PYEOF' || S=1
+import csv, sys
+key = lambda r: (r["scenario"], r["input"], r["filter"], r["subject_id"])
+new = {key(r): r for r in csv.DictReader(open(sys.argv[1]))}
+old = {key(r): r for r in csv.DictReader(open(sys.argv[2])) if key(r) in new}
+assert len(new) > 0 and set(new) == set(old), ("tap dong khac", len(new), len(old))
+bad = [k for k in new if new[k] != old[k]]
+print("REGRESS", "OK" if not bad else f"KHAC {len(bad)}", len(new), "dong"); sys.exit(1 if bad else 0)
+PYEOF
+fi
+echo "Finish: $(date)"; echo "Exit status: $S"; exit $S

@@ -1,0 +1,35 @@
+#!/bin/bash
+# E4 (2026-11-19): luoi can bang ngan sach (phase4_budget.py, song song tren moi dump) + do thoi gian (phase4_timing.py).
+#   qsub -v DUMP_ROOT=<dump>,OUT_ROOT=<ket qua>[,SRC_RESULTS=<results nguon>,LAG1_DIR=<filters_kapa_lag1>] jobs/phase4_budget.pbs
+#PBS -q sharedgpu
+#PBS -l select=1:ncpus=8:mem=16gb:gpu_slots=1
+#PBS -l walltime=04:00:00
+#PBS -N phase4_budget
+#PBS -j oe
+set -uo pipefail
+umask 027
+export CUDA_MPS_PIPE_DIRECTORY=/dev/null PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+CODE="${KAPA_ROOT:-$PBS_O_WORKDIR}"
+PY=python
+: "${DUMP_ROOT:?}" "${OUT_ROOT:?}"
+SRC="${SRC_RESULTS:-$CODE/results}"; R2="$SRC/phase2"; R3="$SRC/phase3"
+LAG1_DIR="${LAG1_DIR:-$R2/filters_kapa_lag1}"
+export HP_DIRS="$R2/filters_llr:$R2/filters_kapad" MM_DIRS="$R3/mismatch_llr:$R3/mismatch_kapad"
+mkdir -p "$OUT_ROOT"
+if ls "$OUT_ROOT"/*.csv "$OUT_ROOT"/*.log >/dev/null 2>&1; then echo "OUT_ROOT da co csv/log cu, dung" >&2; exit 3; fi
+cd "$CODE" || exit 1
+exec >"$OUT_ROOT/phase4_budget_${PBS_JOBID:-manual}.log" 2>&1
+NP="${NCPUS:-8}"
+echo "Start: $(date) Host: $(hostname) NP=$NP"
+export PY OUT_ROOT
+ls -d "$DUMP_ROOT"/*_seed20* | sort -r | xargs -P "$NP" -I{} bash -c '
+  n=$(basename "{}"); t0=$(date +%s)
+  DUMP_DIR="{}" OUT_CSV="$OUT_ROOT/${n}_budget.csv" nice "$PY" scripts/analysis/phase4_budget.py \
+    > "$OUT_ROOT/${n}_budget.log" 2>&1 && echo "OK $n $(( $(date +%s) - t0 ))s" || echo "FAIL $n"'
+N_OK=$(grep -l SUCCESS "$OUT_ROOT"/*_budget.log | wc -l); N_ALL=$(ls -d "$DUMP_ROOT"/*_seed20* | wc -l)
+echo "Budget: $N_OK/$N_ALL"
+S=0; { [ "$N_ALL" -gt 0 ] && [ "$N_OK" -eq "$N_ALL" ]; } || S=1
+DUMP_DIRS="$DUMP_ROOT/SEED_s1_eegnet_seed2025:$DUMP_ROOT/SEED_IV_s1_eegnet_seed2025:$DUMP_ROOT/DREAMER_valence_eegnet_seed2025" \
+  HP_DIRS="$R2/filters:$R2/filters_lds:$R2/filters_llr:$R2/filters_kapad:$LAG1_DIR" \
+  OUT_CSV="$OUT_ROOT/timing.csv" "$PY" scripts/analysis/phase4_timing.py > "$OUT_ROOT/timing.log" 2>&1 || S=1
+echo "Finish: $(date)"; echo "Exit status: $S"; exit $S

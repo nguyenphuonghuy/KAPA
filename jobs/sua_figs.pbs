@@ -1,0 +1,16 @@
+#!/bin/bash
+# Sinh lai Hinh 2, 3 (co chu chu giai 8 pt), ban Viet va ban Anh. Chi doc CSV, matplotlib, khong GPU.
+#PBS -q sharedgpu
+#PBS -l select=1:ncpus=1:mem=1gb
+#PBS -l walltime=00:20:00
+#PBS -N sua_figs
+#PBS -j oe
+set -uo pipefail
+P="${KAPA_ROOT:-$PBS_O_WORKDIR}"; PY=python
+cd "$P" || exit 1
+O="${FIG_OUT:-$P/docs/paper_access}"; mkdir -p "$O/vi" "$O/en" "$P/logs"
+exec > "$O/sua_figs_${PBS_JOBID:-manual}.log" 2>&1
+export OMP_NUM_THREADS=1 MPLCONFIGDIR=$O/.mpl FORCE=1
+OUT_DIR=$O/vi $PY scripts/analysis/paper_v2_figs.py || exit 1
+OUT_DIR=$O/en $PY scripts/analysis/access_figs_en.py || exit 1
+echo "Exit status: 0"

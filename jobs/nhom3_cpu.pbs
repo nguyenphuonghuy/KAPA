@@ -1,0 +1,22 @@
+#!/bin/bash
+# Nhom 3 (2026-11-26): G4 mo phong (scripts/analysis/nhom3_sim.py) va G3 HMM oracle
+# (scripts/analysis/nhom3_oracle.py). Chi numpy. qsub -v REPS=100 jobs/nhom3_cpu.pbs
+#PBS -q sharedgpu
+#PBS -l select=1:ncpus=8:mem=16gb:gpu_slots=1
+#PBS -l walltime=02:00:00
+#PBS -N nhom3_cpu
+#PBS -j oe
+set -uo pipefail
+umask 027
+export CUDA_MPS_PIPE_DIRECTORY=/dev/null PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+CODE="${KAPA_ROOT:-$PBS_O_WORKDIR}"
+PY=python
+cd "$CODE" || exit 1
+mkdir -p results/phase8_nhom3/G3 results/phase8_nhom3/G4
+exec >"results/phase8_nhom3/nhom3_cpu_${PBS_JOBID:-manual}.log" 2>&1
+export NCPUS="${NCPUS:-8}" REPS="${REPS:-100}"
+echo "Start: $(date) Host: $(hostname) NCPUS=$NCPUS REPS=$REPS"
+S=0
+"$PY" scripts/analysis/nhom3_sim.py || S=1
+"$PY" scripts/analysis/nhom3_oracle.py || S=1
+echo "Finish: $(date)"; echo "Exit status: $S"; exit $S
